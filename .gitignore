@@ -19,3 +19,7 @@ data/processed/*
 !.env.example
 Thumbs.db
 .DS_Store
+
+# Version the two original Pavia University files
+!data/raw/PaviaU.mat
+!data/raw/PaviaU_gt.mat

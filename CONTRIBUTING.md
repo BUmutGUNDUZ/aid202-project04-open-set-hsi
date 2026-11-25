@@ -26,7 +26,7 @@ git commit -m "Describe the completed change"
 git push -u origin baki/evaluation
 ```
 
-`src/example.py` is a placeholder path: replace it with the file you actually edited. Open a pull request on GitHub, ask the other teammate to review it, and merge once it is ready. Keep data files and local environments out of commits.
+`src/example.py` is a placeholder path: replace it with the file you actually edited. Open a pull request on GitHub, ask the other teammate to review it, and merge once it is ready. The two verified original Pavia files are versioned. Keep additional large generated data and local environments out of commits. Discuss any replacement of original data files and update their checksum manifest together.
 
 ## Shared decisions
 

@@ -31,7 +31,7 @@ python -m venv .venv
 
 If the repository already exists on your laptop, run the setup commands inside that existing folder instead of cloning again. Calling the environment's Python directly avoids requiring PowerShell activation-policy changes.
 
-Place the two data files under `data/raw/` as explained in [the data guide](data/README.md). Each teammate downloads the data once; it is not stored in GitHub.
+The original `PaviaU.mat` and `PaviaU_gt.mat` files are included under `data/raw/` and arrive with the repository clone. See [the data guide](data/README.md) for shapes, labels, source and checksums.
 
 `requirements.txt` lists direct dependencies. `requirements-lock.txt` records the full package snapshot used for initial verification.
 
@@ -54,7 +54,7 @@ See [experiment decisions](configs/README.md), [result format](results/README.md
 | `src/` | Implementation |
 | `configs/` | Shared settings and split definitions |
 | `notebooks/` | Exploration |
-| `data/raw/` | Local original data, ignored by Git |
+| `data/raw/` | The two versioned original Pavia University files |
 | `data/processed/` | Local derived data, ignored by Git |
 | `results/` | Compact result tables and run metadata |
 | `figures/` | Report figures |
