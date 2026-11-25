@@ -1,0 +1,30 @@
+{
+  "source": "https://huggingface.co/datasets/danaroth/pavia/tree/main",
+  "files": {
+    "PaviaU.mat": {
+      "bytes": 34806917,
+      "sha256": "28447fa87f7a5797845e9a189c0da85e23b1d06a4ba7361e5ff44efbf834d2fb"
+    },
+    "PaviaU_gt.mat": {
+      "bytes": 11005,
+      "sha256": "23f6a426928f9b32984adffe659e29f554f9fb6c93b5a107528d308d5087a829"
+    }
+  },
+  "image_shape": [
+    610,
+    340,
+    103
+  ],
+  "class_counts": {
+    "0": 164624,
+    "1": 6631,
+    "2": 18649,
+    "3": 2099,
+    "4": 3064,
+    "5": 1345,
+    "6": 5029,
+    "7": 1330,
+    "8": 3682,
+    "9": 947
+  }
+}
