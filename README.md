@@ -4,7 +4,7 @@ AID202, Fall 2026. Team: Baki Umut Gündüz and Sude Gündüz.
 
 ## Current status
 
-The repository contains the shared environment and project structure. Experiment code, final spatial splits, withheld-class scenarios, and training budgets still need to be implemented or agreed upon. No experimental results are claimed yet.
+The repository contains the shared environment, evaluation utilities, PCA and regularized Mahalanobis detectors, and a configurable centroid/PCA score combiner. Synthetic examples and automated checks are included. The shared scenario, budget, seed, and method settings are recorded in [the experiment protocol](configs/README.md). The shared spatial indices are awaiting upload, and the real-data experiment runner remains to be integrated. No Pavia experimental results are claimed yet.
 
 ## Goal and planned comparisons
 
@@ -47,11 +47,51 @@ The original `PaviaU.mat` and `PaviaU_gt.mat` files are included under `data/raw
 
 See [experiment decisions](configs/README.md), [result format](results/README.md), and [collaboration steps](CONTRIBUTING.md).
 
+## Evaluation utilities
+
+Run these commands from the repository root after installing the shared environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m examples.example_usage
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+- `src/evaluation.py`: calibrates a rejection threshold on known validation pixels and computes open-set metrics on test pixels.
+- `examples/example_usage.py`: demonstrates the inputs and outputs using small synthetic arrays. Its CSV is written to `data/processed/evaluation_demo/demo_metrics.csv`, which is ignored by Git. These values are not Pavia results.
+- `tests/test_evaluation.py`: checks hand-calculated metrics, threshold ties, background exclusion, and invalid inputs.
+
+Import the evaluation functions in experiment code with:
+
+```python
+from src.evaluation import calibrate_threshold, evaluate_open_set
+```
+
+Supply one-dimensional arrays in the same pixel order. Pass the classifier's known-class predictions **before rejection** and continuous anomaly scores where higher means more unknown. For the RF confidence baseline, use `1 - predict_proba(X).max(axis=1)` as the anomaly score.
+
+Calibrate using known validation labels and scores only, then pass the returned fixed threshold to test evaluation. Rejection uses `score > threshold`. Calibration permits at most `floor(0.05 * n_val_known)` rejections by default; tied scores or small validation sets may produce a lower validation rejection rate. This does not guarantee a 5% rejection rate on test data.
+
+Label 0 is excluded. Every declared known class must occur in validation, and every declared known and unknown class must occur in test. Invalid or missing-class inputs raise errors so split problems are visible. These utilities evaluate predictions; they do not train models or define the final splits and scenarios.
+
+## Unknown-detection methods
+
+`src/methods.py` provides `PCADetector`, `MahalanobisDetector`, and `WeightedScoreCombiner`. Feature detectors learn from known training samples only. The combiner accepts ready-made centroid and PCA scores, so the teammate's centroid implementation can be connected without duplicating it.
+
+See [the method guide](METHODS.md) for method descriptions, formulas, input contracts, shared settings, and integration with evaluation.
+
+```powershell
+.\.venv\Scripts\python.exe -m examples.methods_example
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+The example uses synthetic 103-feature data with the shared 100-tree RF, 95% PCA variance target, and 100 known validation samples per class. It demonstrates one 10-sample-per-class training run with seed 0. Its outputs under `data/processed/methods_demo/` are ignored by Git and must not be reported as Pavia results. Spatial splits and shared experiment decisions are not set by this example.
+
 ## Folders
 
 | Folder | Purpose |
 | --- | --- |
 | `src/` | Implementation |
+| `examples/` | Synthetic usage examples |
+| `tests/` | Automated evaluation checks |
 | `configs/` | Shared settings and split definitions |
 | `notebooks/` | Exploration |
 | `data/raw/` | The two versioned original Pavia University files |
