@@ -2,7 +2,7 @@
 
 Bu kodlar ortak kararları beklemeden hazırlanmış altyapıdır. Gerçek Pavia
 deneyleri, mekânsal ayrım veya nihai yöntem ayarları henüz belirlenmiş değildir.
-Kaynak dosyalarında Türkçe açıklamalar bulunur. Ek bağımlılık gerektirmez.
+Kaynak dosyalarında İngilizce açıklamalar bulunur. Ek bağımlılık gerektirmez.
 
 ## Çalıştırma
 

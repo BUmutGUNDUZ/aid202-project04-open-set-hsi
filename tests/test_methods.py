@@ -1,4 +1,4 @@
-"""Yapay verilerle yöntemlerin matematiği, veri sınırları ve değişmezlik kontrolleri."""
+"""Check method mathematics, input constraints, and invariance on synthetic data."""
 
 import unittest
 
@@ -26,7 +26,7 @@ class PCATests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 PCADetector(n_components=value).fit(self.X, self.y)
         square = np.array([[-1., -1.], [-1., 1.], [1., -1.], [1., 1.]])
-        with self.assertRaisesRegex(ValueError, 'tüm özellikleri'):
+        with self.assertRaisesRegex(ValueError, 'retains all features'):
             PCADetector(n_components=0.99).fit(square, self.y)
 
     def test_uint16_spectra_are_subtracted_as_float(self):
@@ -72,7 +72,7 @@ class MahalanobisTests(unittest.TestCase):
         for kwargs in [dict(mode='bad'), dict(ridge=0), dict(ridge=np.nan)]:
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 MahalanobisDetector(**kwargs).fit(X, [1, 1, 2])
-        with self.assertRaisesRegex(ValueError, 'en az iki'):
+        with self.assertRaisesRegex(ValueError, 'at least two'):
             MahalanobisDetector(mode='classwise').fit(X, [1, 1, 2])
 
 
@@ -115,7 +115,7 @@ class SharedDetectorTests(unittest.TestCase):
 class CombinerTests(unittest.TestCase):
     def test_hand_calculated_normalized_combination(self):
         model = WeightedScoreCombiner(centroid_weight=0.25).fit([0, 2], [0, 4])
-        # Ortalamalar (1, 2), std (1, 2); normalize skorlar (2, 1).
+        # Means (1, 2), standard deviations (1, 2); normalized scores (2, 1).
         np.testing.assert_allclose(model.score([3], [4]), [1.25])
 
     def test_scale_changes_cancel_after_reference_normalization(self):
@@ -169,7 +169,7 @@ class IntegrationTests(unittest.TestCase):
                 for metric in ['auroc', 'known_macro_f1', 'unknown_precision',
                                'unknown_recall', 'known_false_rejection_rate']:
                     self.assertTrue(0 <= row[metric] <= 1)
-        # Tüm reddetme yöntemlerinde aynı temel RF tahminleri kullanılır.
+        # All rejection methods use the same underlying RF predictions.
         self.assertEqual(len({row['closed_set_known_macro_f1'] for row in rows}), 1)
 
 

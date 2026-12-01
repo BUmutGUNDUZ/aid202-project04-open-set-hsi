@@ -1,7 +1,7 @@
-"""103 özellikli yapay veriyle uçtan uca örnek; Pavia deneyi DEĞİLDİR.
+"""End-to-end example on synthetic 103-feature data; NOT a Pavia experiment.
 
-Çalıştırma (proje kökünden): python -m examples.methods_example
-Buradaki sınıf kimlikleri hayalidir; gerçek Pavia sınıflarını temsil etmez.
+Run from the repository root: python -m examples.methods_example
+Class IDs here are fictional and do not represent actual Pavia classes.
 """
 
 import csv
@@ -30,7 +30,7 @@ def _synthetic_data():
     X_train, y_train = known_set(10)
     X_val, y_val = known_set(25)
     X_known, y_known = known_set(10)
-    # Yeni yön yalnızca testte var; modellerin fit çağrılarına verilmez.
+    # The novel direction appears only in test data and is never passed to model.fit.
     X_unknown = rng.normal(size=(20, 3)) @ basis[:, :3].T + 3 * basis[:, 3]
     X_test = np.vstack([X_known, X_unknown])
     y_test = np.concatenate([y_known, np.full(20, 9)])
@@ -38,10 +38,11 @@ def _synthetic_data():
 
 
 def _demo_centroid_scores(X_train, y_train, X_val, X_test):
-    """Yalnızca örnek için en yakın merkez; Sude'nin koduyla değiştirilecek.
+    """Demo-only nearest-centroid scores; replace with the teammate's method.
 
-    Standartlaştırma ve merkezler aynı 80 eğitim örneğinden öğrenilir.
-    Üretim yönteminin yerine geçmez; birleştiriciye hazır skor verme örneğidir.
+    Learn standardization and centroids from the same 80 training samples.
+    This is an example of supplying existing scores to the combiner,
+    not the final centroid method used in the actual experiments.
     """
     scaler = StandardScaler().fit(X_train)
     Z_train = scaler.transform(X_train)
@@ -65,7 +66,7 @@ def run_demo():
     centroid_val, centroid_test = _demo_centroid_scores(X_train, y_train, X_val, X_test)
     pca_val, pca_test = pca.score(X_val), pca.score(X_test)
 
-    # Skor normalizasyonu yalnızca bilinen doğrulamadan öğrenilir.
+    # Learn score normalization from known validation samples only.
     combiner = WeightedScoreCombiner(centroid_weight=0.5, normalization='zscore')
     combiner.fit(centroid_val, pca_val)
     method_scores = {

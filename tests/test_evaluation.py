@@ -1,4 +1,4 @@
-"""Elle hesaplanan sonuçlarla metrik ve eşik kontrolleri."""
+"""Check metrics and threshold calibration against hand-calculated results."""
 
 import unittest
 import numpy as np
@@ -31,7 +31,7 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(result["actual_val_false_rejection_rate"], 0)
 
     def test_unknown_validation_labels_are_rejected(self):
-        with self.assertRaisesRegex(ValueError, "Doğrulama kümesinde"):
+        with self.assertRaisesRegex(ValueError, "Validation data contains"):
             calibrate_threshold([0.1, 0.2], [1, 3], [1, 2])
 
     def test_hand_calculated_metrics(self):
@@ -62,22 +62,22 @@ class EvaluationTests(unittest.TestCase):
 
     def test_overlapping_class_lists_are_rejected(self):
         self.arguments["unknown_classes"] = [2, 3]
-        with self.assertRaisesRegex(ValueError, "çakışamaz"):
+        with self.assertRaisesRegex(ValueError, "must not overlap"):
             evaluate_open_set(**self.arguments)
 
     def test_missing_declared_class_is_rejected(self):
         self.arguments["known_classes"] = [1, 2, 4]
-        with self.assertRaisesRegex(ValueError, "örneği olmayan"):
+        with self.assertRaisesRegex(ValueError, "missing from the test set"):
             evaluate_open_set(**self.arguments)
 
     def test_mismatched_lengths_are_rejected(self):
         self.arguments["known_predictions"] = np.array([1])
-        with self.assertRaisesRegex(ValueError, "aynı uzunlukta"):
+        with self.assertRaisesRegex(ValueError, "the same length"):
             evaluate_open_set(**self.arguments)
 
     def test_pre_rejected_predictions_are_not_accepted_as_classifier_output(self):
         self.arguments["known_predictions"] = np.array([1, -1, 2, 2, 1, 2, 1])
-        with self.assertRaisesRegex(ValueError, "yalnızca bilinen"):
+        with self.assertRaisesRegex(ValueError, "only known-class"):
             evaluate_open_set(**self.arguments)
 
     def test_unlabeled_validation_pixel_is_ignored(self):

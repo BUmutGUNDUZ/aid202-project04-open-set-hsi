@@ -1,12 +1,12 @@
-"""Bilinmeyen tespiti için yöntemler. Yüksek skor = daha bilinmeyen.
+"""Unknown-detection methods. Higher scores indicate greater unknownness.
 
-Dedektörler: fit(X_train, y_train), ardından score(X).
-Yalnızca ilgili bütçenin bilinen eğitim piksellerini fit'e verin.
-Etiket 0 veya saklanan sınıflar eğitim verisine dahil edilmemeli.
+Detectors expose fit(X_train, y_train), followed by score(X).
+Fit only on known training pixels available under the current label budget.
+Exclude label 0 and withheld classes from training data.
 
-Birleştirici piksel değil, iki yöntemin hazır skorlarını alır. Normalizasyon
-yalnızca bilinen referans skorlarından öğrenilir; testte tekrar öğrenilmez.
-Buradaki varsayılanlar başlangıç ayarlarıdır, ortak deney kararı değildir.
+The combiner takes scores from two methods rather than pixel features.
+Learn normalization from known reference scores only; never refit on test data.
+Defaults are starting settings, not finalized shared experiment decisions.
 """
 
 import numbers
@@ -21,15 +21,15 @@ from sklearn.utils.validation import check_is_fitted
 
 
 def _features(values, name):
-    """Float dönüşümü uint16 piksel değerlerinde çıkarma taşmasını önler."""
+    """Convert to float to prevent unsigned subtraction overflow in uint16 pixels."""
     raw = np.asarray(values)
     if raw.dtype.kind not in 'iuf':
-        raise ValueError(f'{name} sayısal bir özellik matrisi olmalı.')
+        raise ValueError(f'{name} must be a numeric feature matrix.')
     X = raw.astype(np.float64)
     if X.ndim != 2 or X.shape[0] == 0 or X.shape[1] == 0:
-        raise ValueError(f'{name} boş olmayan iki boyutlu bir matris olmalı.')
+        raise ValueError(f'{name} must be a nonempty two-dimensional matrix.')
     if not np.isfinite(X).all():
-        raise ValueError(f'{name} NaN veya sonsuz değer içeremez.')
+        raise ValueError(f'{name} must not contain NaN or infinite values.')
     return X
 
 
@@ -38,16 +38,16 @@ def _training_data(X_train, y_train, standardize):
     y = np.asarray(y_train)
     if (y.ndim != 1 or len(y) != len(X) or y.dtype.kind not in 'iu'
             or np.any(y <= 0)):
-        raise ValueError('y_train her piksel için pozitif, tam sayı sınıf etiketi içermeli.')
+        raise ValueError('y_train must contain one positive integer class label per pixel.')
     if len(X) < 2:
-        raise ValueError('En az iki eğitim örneği gerekli.')
+        raise ValueError('At least two training samples are required.')
     if not isinstance(standardize, (bool, np.bool_)):
-        raise ValueError('standardize True veya False olmalı.')
-    # False durumunda yalnızca merkezleme yapılır; birim ölçekleme yapılmaz.
+        raise ValueError('standardize must be True or False.')
+    # When False, center features without scaling them to unit variance.
     scaler = StandardScaler(with_std=bool(standardize)).fit(X)
     Z = scaler.transform(X)
     if not np.any(np.var(Z, axis=0) > 0):
-        raise ValueError('Eğitim örnekleri tamamen aynı; değişkenlik gerekli.')
+        raise ValueError('Training samples are identical; nonzero variation is required.')
     return Z, y, scaler
 
 
@@ -56,21 +56,21 @@ class _FeatureDetector(BaseEstimator):
         check_is_fitted(self, ['scaler_', 'n_features_in_', 'classes_'])
         X = _features(X, 'X')
         if X.shape[1] != self.n_features_in_:
-            raise ValueError('Özellik/bant sayısı eğitim verisiyle aynı olmalı.')
+            raise ValueError('The feature/band count must match the training data.')
         return self.scaler_.transform(X)
 
 
 class PCADetector(_FeatureDetector):
-    """Bilinen sınıflar üzerinde tek PCA; skor = bant başına ortalama hata karesi.
+    """Fit one PCA on known classes; score is mean squared error per band.
 
-    n_components: Pozitif tam sayı veya (0, 1) arasında açıklanan varyans hedefi.
-    Örneğin 0.95, eğitim varyansının en az %95'ini tutan bileşenleri seçer.
-    standardize=True ise hata eğitimden öğrenilen standartlaştırılmış uzayda
-    ölçülür. False ise merkezlenmiş ham ölçüm uzayında ölçülür.
+    n_components: A positive integer or an explained-variance target in (0, 1).
+    For example, 0.95 retains components explaining at least 95% of training
+    variance. With standardize=True, compute errors in the standardized space
+    learned from training data; otherwise use centered raw measurements.
 
-    Bütün özellikleri tutan PCA her girdiyi yeniden oluşturabilir; böyle bir
-    ayarda hata vermek, sessizce işlevsiz reddetme skoru üretmeyi önler.
-    n_components_ seçilen gerçek bileşen sayısını kaydetmek için kullanılabilir.
+    PCA retaining all features can reconstruct any input. Reject that setting
+    instead of silently returning an ineffective rejection score.
+    Use n_components_ to record the actual number of retained components.
     """
 
     def __init__(self, n_components=0.95, standardize=True):
@@ -81,21 +81,21 @@ class PCADetector(_FeatureDetector):
         Z, y, scaler = _training_data(X_train, y_train, self.standardize)
         maximum = min(Z.shape[0] - 1, Z.shape[1] - 1)
         if maximum < 1:
-            raise ValueError('PCA hata yöntemi için en az iki özellik gerekli.')
+            raise ValueError('PCA reconstruction error requires at least two features.')
         value = self.n_components
         if isinstance(value, (bool, np.bool_)):
-            raise ValueError('n_components tam sayı veya varyans oranı olmalı.')
+            raise ValueError('n_components must be an integer or an explained-variance fraction.')
         if isinstance(value, numbers.Integral):
             if not 1 <= value <= maximum:
-                raise ValueError(f'n_components 1 ile {maximum} arasında olmalı.')
+                raise ValueError(f'n_components must be between 1 and {maximum}.')
             value = int(value)
         elif isinstance(value, numbers.Real) and np.isfinite(value) and 0 < value < 1:
             value = float(value)
         else:
-            raise ValueError('n_components pozitif tam sayı veya (0, 1) oranı olmalı.')
+            raise ValueError('n_components must be a positive integer or a fraction in (0, 1).')
         pca = PCA(n_components=value, svd_solver='full').fit(Z)
         if pca.n_components_ > maximum:
-            raise ValueError('PCA tüm özellikleri tutuyor; daha az bileşen/varyans oranı seçin.')
+            raise ValueError('PCA retains all features; select fewer components or a lower variance target.')
         self.pca_ = pca
         self.scaler_ = scaler
         self.n_features_in_ = Z.shape[1]
@@ -110,15 +110,15 @@ class PCADetector(_FeatureDetector):
 
 
 class MahalanobisDetector(_FeatureDetector):
-    """Ledoit-Wolf kovaryansı ile kare Mahalanobis uzaklığı.
+    """Squared Mahalanobis distance with Ledoit-Wolf covariance estimation.
 
-    mode='global': tüm bilinen eğitim örnekleri için tek dağılım (RX türü).
-    mode='classwise': sınıf başına dağılım; skor en küçük sınıf uzaklığıdır.
-    Bu iki seçenek aynı yöntem değildir; raporda kullanılanı açıkça belirtin.
+    mode='global': one distribution for all known training samples (RX style).
+    mode='classwise': one distribution per class; return the smallest distance.
+    These are different methods; state explicitly which one is reported.
 
-    Ledoit-Wolf az örnekte kovaryansı düzenlileştirir. ridge, ortalama varyans
-    ile çarpılıp köşegene eklenir; tekil yönlerde sıfır uzaklığı önler.
-    Cholesky çözümü kullanılır; kovaryansın elle tersi alınmaz.
+    Ledoit-Wolf regularizes covariance estimation with limited samples.
+    Add ridge times the mean variance to the diagonal to avoid zero distance
+    along singular directions. Use a Cholesky solve, not an explicit inverse.
     """
 
     def __init__(self, mode='global', standardize=True, ridge=1e-6):
@@ -128,22 +128,22 @@ class MahalanobisDetector(_FeatureDetector):
 
     def fit(self, X_train, y_train):
         if self.mode not in ('global', 'classwise'):
-            raise ValueError("mode 'global' veya 'classwise' olmalı.")
+            raise ValueError("mode must be 'global' or 'classwise'.")
         if (not isinstance(self.ridge, numbers.Real)
                 or not np.isfinite(self.ridge) or self.ridge <= 0):
-            raise ValueError('ridge pozitif ve sonlu olmalı.')
+            raise ValueError('ridge must be positive and finite.')
         Z, y, scaler = _training_data(X_train, y_train, self.standardize)
         classes = np.unique(y)
         groups = [Z] if self.mode == 'global' else [Z[y == c] for c in classes]
         locations, covariances, factors = [], [], []
         for group in groups:
             if len(group) < 2:
-                raise ValueError('Her kovaryans dağılımı için en az iki örnek gerekli.')
+                raise ValueError('Each covariance distribution requires at least two samples.')
             estimator = LedoitWolf(store_precision=False).fit(group)
             covariance = estimator.covariance_.copy()
             variance = float(np.trace(covariance) / Z.shape[1])
             if not np.isfinite(variance) or variance <= 0:
-                raise ValueError('Kovaryans grubu tamamen sabit; değişkenlik gerekli.')
+                raise ValueError('The covariance group is constant; nonzero variation is required.')
             covariance.flat[::Z.shape[1] + 1] += float(self.ridge) * variance
             factors.append(cholesky(covariance, lower=True))
             locations.append(estimator.location_.copy())
@@ -158,7 +158,7 @@ class MahalanobisDetector(_FeatureDetector):
 
     def score(self, X):
         Z = self._transform(X)
-        # Her dağılım sırayla değerlendirilir; piksel x sınıf x bant dizisi yok.
+        # Process distributions sequentially without a pixels x classes x bands array.
         nearest = np.full(len(Z), np.inf)
         for location, factor in zip(self.locations_, self.cholesky_factors_):
             whitened = solve_triangular(factor, (Z - location).T, lower=True)
@@ -172,31 +172,32 @@ def _score_pair(centroid_scores, pca_scores):
     for name, values in [('centroid_scores', centroid_scores), ('pca_scores', pca_scores)]:
         raw = np.asarray(values)
         if raw.dtype.kind not in 'iuf':
-            raise ValueError(f'{name} sayısal olmalı.')
+            raise ValueError(f'{name} must be numeric.')
         scores = raw.astype(np.float64)
         if scores.ndim != 1 or not len(scores) or not np.isfinite(scores).all():
-            raise ValueError(f'{name} sonlu değerlerden oluşan, boş olmayan 1B dizi olmalı.')
+            raise ValueError(f'{name} must be a nonempty 1D array of finite values.')
         columns.append(scores)
     if len(columns[0]) != len(columns[1]):
-        raise ValueError('İki skor dizisi aynı pikselleri, aynı sırayla içermeli.')
+        raise ValueError('Both score arrays must describe the same pixels in the same order.')
     return np.column_stack(columns)
 
 
 class WeightedScoreCombiner(BaseEstimator):
-    """Hazır merkez uzaklığı ve PCA skorlarını sabit ağırlıklarla birleştirir.
+    """Combine existing centroid-distance and PCA scores with fixed weights.
 
-    fit(centroid_reference, pca_reference): bilinen referans skorlarını alır.
-    score(centroid_scores, pca_scores): sabit dönüşümle yeni skorları birleştirir.
+    fit(centroid_reference, pca_reference): accept known reference scores.
+    score(centroid_scores, pca_scores): apply the fixed score transformation.
 
-    normalization='zscore': referans ortalama/std ile iki puanı ölçekler.
-    'none': ölçeklemeden birleştirir. Sabit referans bileşeninde std yerine 1
-    kullanılır; bu durum constant_components_ ile görülebilir.
+    normalization='zscore': scale using reference means and standard deviations.
+    'none': combine without scaling. Use a scale of 1 for constant reference
+    components; inspect constant_components_ to identify them.
 
-    Önerilen referans bilinen doğrulama örnekleridir. Bu, PCA/RF'ye ek eğitim
-    vermez; yalnızca skor dönüşümünü belirler. Eşik yine bilinen doğrulamada
-    seçilir. Bilinmeyen veya test skorlarıyla fit çağırmayın. 0.5 ağırlık ve
-    zscore başlangıç seçenekleridir; nihai deney ayarı olarak kabul etmeyin.
-    Bu sınıf Sude'nin merkez yöntemini yeniden eğitmez veya değiştirmez.
+    Known validation samples are the suggested reference. This only determines
+    the score transformation, without adding training data to PCA or RF.
+    Calibrate the threshold on known validation data as well. Never fit on
+    unknown or test scores. Weight 0.5 and zscore are starting options, not
+    finalized experiment settings. This class does not retrain or modify
+    the teammate's centroid method.
     """
 
     def __init__(self, centroid_weight=0.5, normalization='zscore'):
@@ -207,12 +208,12 @@ class WeightedScoreCombiner(BaseEstimator):
         weight = self.centroid_weight
         if (not isinstance(weight, numbers.Real) or not np.isfinite(weight)
                 or not 0 <= weight <= 1):
-            raise ValueError('centroid_weight 0 ile 1 arasında olmalı.')
+            raise ValueError('centroid_weight must be between 0 and 1.')
         if self.normalization not in ('zscore', 'none'):
-            raise ValueError("normalization 'zscore' veya 'none' olmalı.")
+            raise ValueError("normalization must be 'zscore' or 'none'.")
         scores = _score_pair(centroid_reference, pca_reference)
         if len(scores) < 2:
-            raise ValueError('Normalizasyon için en az iki bilinen referans örneği gerekli.')
+            raise ValueError('Normalization requires at least two known reference samples.')
         scaler = StandardScaler(with_mean=self.normalization == 'zscore',
                                 with_std=self.normalization == 'zscore').fit(scores)
         self.scaler_ = scaler

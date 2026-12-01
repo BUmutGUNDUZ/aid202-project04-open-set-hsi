@@ -1,4 +1,4 @@
-"""Küçük sentetik kullanım örneği; gerçek Pavia deney sonucu değildir."""
+"""Small synthetic usage example; these are not actual Pavia experiment results."""
 
 import csv
 import json
@@ -11,14 +11,14 @@ def main():
     known_classes = [1, 2]
     unknown_classes = [3]
 
-    # Gerçek deneyde bunlar yöntemin bilinen doğrulama piksellerindeki skorları.
+    # In real experiments, use method scores for known validation pixels here.
     validation_scores = np.arange(20, dtype=float) / 100
     y_validation = np.array([1, 2] * 10)
     calibration = calibrate_threshold(
         validation_scores, y_validation, known_classes, target_frr=0.05
     )
 
-    # Her üç dizi aynı test piksellerini ve aynı piksel sırasını kullanmalı.
+    # All three arrays must refer to the same test pixels in the same order.
     y_test = np.array([1, 1, 2, 2, 3, 3, 0])
     rf_predictions = np.array([1, 2, 2, 2, 1, 2, 1])
     test_scores = np.array([0.05, 0.08, 0.12, 0.25, 0.80, 0.15, np.nan])
@@ -31,7 +31,7 @@ def main():
         unknown_classes=unknown_classes,
         threshold=calibration["threshold"],
     )
-    print("Sentetik örnek; Pavia deneyi değildir.")
+    print("Synthetic example; this is not a Pavia experiment.")
     print(json.dumps({"calibration": calibration, "metrics": metrics}, indent=2))
 
     row = {
@@ -42,7 +42,7 @@ def main():
         **calibration,
         **metrics,
     }
-    # Sentetik cikti yerel, Git tarafindan yok sayilan klasorde tutulur.
+    # Store synthetic output locally in a directory ignored by Git.
     destination = (Path(__file__).resolve().parents[1] / "data" / "processed"
                    / "evaluation_demo" / "demo_metrics.csv")
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -50,7 +50,7 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(row))
         writer.writeheader()
         writer.writerow(row)
-    print(f"Kaydedildi: {destination}")
+    print(f"Saved: {destination}")
 
 
 if __name__ == "__main__":

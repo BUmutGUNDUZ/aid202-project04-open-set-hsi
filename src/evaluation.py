@@ -1,7 +1,7 @@
-"""Project 04 değerlendirmesi. Yüksek skor = daha bilinmeyen.
+"""Project 04 evaluation. Higher scores indicate greater unknownness.
 
-Eşik, bilinen doğrulama örnekleriyle seçilir; testten yeniden hesaplanmaz.
-Etiket 0 değerlendirilmez. Girdiler aynı piksel sırasındaki tek boyutlu dizilerdir.
+Calibrate the threshold on known validation samples; never recalibrate on test data.
+Exclude label 0. Inputs are one-dimensional arrays in the same pixel order.
 """
 
 import math
@@ -12,47 +12,47 @@ from sklearn.metrics import f1_score, precision_score, recall_score, roc_auc_sco
 def _vector(values, name, integer=False):
     array = np.asarray(values)
     if array.ndim != 1:
-        raise ValueError(f"{name} tek boyutlu olmalı; boyut: {array.shape}")
+        raise ValueError(f"{name} must be one-dimensional; shape: {array.shape}")
     if integer and array.dtype.kind not in "iu":
-        raise ValueError(f"{name} tam sayı etiketleri içermeli.")
+        raise ValueError(f"{name} must contain integer labels.")
     return array if integer else array.astype(float)
 
 
 def _class_ids(values, name):
     array = _vector(values, name, integer=True)
     if len(array) == 0 or np.any(array <= 0):
-        raise ValueError(f"{name} boş olamaz; sınıf numaraları pozitif olmalı.")
+        raise ValueError(f"{name} must be nonempty and contain positive class IDs.")
     if len(np.unique(array)) != len(array):
-        raise ValueError(f"{name} tekrarlanan sınıf içeriyor.")
+        raise ValueError(f"{name} contains duplicate class IDs.")
     return array
 
 
 def calibrate_threshold(validation_scores, y_validation, known_classes, target_frr=0.05):
-    """Bilinen doğrulama örneklerinden bir reddetme eşiği seç.
+    """Select a rejection threshold using known validation samples.
 
-    Reddetme kuralı: score > threshold.
-    En fazla floor(target_frr * n_validation) örneği reddedecek eşik seçilir.
-    Eşit skorlar nedeniyle gerçek oran hedeften düşük kalabilir.
-    Doğrulamada bilinmeyen sınıf varsa hata verir; label 0 yok sayılır.
+    Rejection rule: score > threshold.
+    Allow at most floor(target_frr * n_validation) rejected samples.
+    Tied scores can make the actual rejection rate lower than the target.
+    Reject unknown validation labels and ignore label 0.
     """
     known = _class_ids(known_classes, "known_classes")
     y = _vector(y_validation, "y_validation", integer=True)
     scores = _vector(validation_scores, "validation_scores")
     if len(y) != len(scores):
-        raise ValueError("Doğrulama etiketi ve skor sayıları eşit olmalı.")
+        raise ValueError("Validation labels and scores must have equal lengths.")
     if not np.isfinite(target_frr) or not 0 <= target_frr < 1:
-        raise ValueError("target_frr, 0 dahil ve 1 hariç aralıkta olmalı.")
+        raise ValueError("target_frr must be in the interval [0, 1).")
 
     valid = y != 0
     y, scores = y[valid], scores[valid]
     if len(y) == 0:
-        raise ValueError("Etiketli doğrulama örneği yok.")
+        raise ValueError("No labeled validation samples are available.")
     if not np.all(np.isin(y, known)):
-        raise ValueError("Doğrulama kümesinde bilinmeyen/beklenmeyen sınıf var.")
+        raise ValueError("Validation data contains an unknown or unexpected class.")
     if not np.all(np.isin(known, y)):
-        raise ValueError("Bazı bilinen sınıflar doğrulama kümesinde bulunmuyor.")
+        raise ValueError("Some known classes are missing from the validation data.")
     if not np.all(np.isfinite(scores)):
-        raise ValueError("Etiketli doğrulama skorlarında NaN veya sonsuz değer var.")
+        raise ValueError("Labeled validation scores contain NaN or infinite values.")
 
     allowed = math.floor(float(target_frr) * len(scores) + 1e-12)
     threshold = float(np.sort(scores)[len(scores) - allowed - 1])
@@ -66,52 +66,52 @@ def calibrate_threshold(validation_scores, y_validation, known_classes, target_f
 
 def evaluate_open_set(y_true, known_predictions, anomaly_scores,
                       known_classes, unknown_classes, threshold):
-    """Bir senaryonun test sonuçlarını hesapla.
+    """Compute test metrics for one scenario.
 
-    known_predictions: Reddetme uygulanmamış, bilinen sınıflar arasındaki
-    sınıflandırıcı tahmini. Örneğin Random Forest.predict(X_test).
-    anomaly_scores: Aynı piksellerdeki sürekli bilinmeyenlik skorları.
-    threshold: Daha önce calibrate_threshold ile seçilen sabit eşik.
+    known_predictions: Classifier predictions among known classes before
+    rejection, for example RandomForestClassifier.predict(X_test).
+    anomaly_scores: Continuous unknownness scores for the same pixels.
+    threshold: The fixed threshold previously selected by calibrate_threshold.
 
-    Proje protokolü gereği tanımlanan her bilinen/bilinmeyen sınıfın testte
-    temsil edilmesi gerekir. Eksik sınıf varsa sessizce ölçü üretmek yerine
-    hata verilir. Bu kontrol veri ayrımındaki sorunları erken yakalar.
+    The project protocol requires every declared known and unknown class
+    to appear in the test set. Missing classes raise an error rather than
+    silently producing metrics, exposing problems in the data split early.
     """
     known = _class_ids(known_classes, "known_classes")
     unknown = _class_ids(unknown_classes, "unknown_classes")
     if np.intersect1d(known, unknown).size:
-        raise ValueError("Bilinen ve bilinmeyen sınıflar çakışamaz.")
+        raise ValueError("Known and unknown classes must not overlap.")
     threshold = float(threshold)
     if not np.isfinite(threshold):
-        raise ValueError("threshold sonlu bir sayı olmalı.")
+        raise ValueError("threshold must be finite.")
 
     y = _vector(y_true, "y_true", integer=True)
     predictions = _vector(known_predictions, "known_predictions", integer=True)
     scores = _vector(anomaly_scores, "anomaly_scores")
     if not len(y) == len(predictions) == len(scores):
-        raise ValueError("Test etiketleri, tahminleri ve skorları aynı uzunlukta olmalı.")
+        raise ValueError("Test labels, predictions, and scores must have the same length.")
 
     valid = y != 0
     n_ignored = int(np.sum(~valid))
     y, predictions, scores = y[valid], predictions[valid], scores[valid]
     declared = np.concatenate([known, unknown])
     if len(y) == 0 or not np.all(np.isin(y, declared)):
-        raise ValueError("Test etiketleri boş veya senaryoda tanımlanmamış sınıf var.")
+        raise ValueError("Test labels are empty or contain a class not declared in the scenario.")
     missing = declared[~np.isin(declared, y)]
     if missing.size:
-        raise ValueError(f"Testte örneği olmayan sınıflar var: {missing.tolist()}")
+        raise ValueError(f"Classes missing from the test set: {missing.tolist()}")
     if not np.all(np.isin(predictions, known)):
-        raise ValueError("known_predictions yalnızca bilinen sınıf tahminleri içermeli.")
+        raise ValueError("known_predictions must contain only known-class predictions.")
     if not np.all(np.isfinite(scores)):
-        raise ValueError("Etiketli test skorlarında NaN veya sonsuz değer var.")
+        raise ValueError("Labeled test scores contain NaN or infinite values.")
 
     is_known = np.isin(y, known)
     is_unknown = np.isin(y, unknown)
     rejected = scores > threshold
     final_predictions = predictions.astype(np.int64, copy=True)
-    final_predictions[rejected] = -1  # Birleşik 'bilinmeyen' tahmini.
+    final_predictions[rejected] = -1  # A single shared 'unknown' prediction label.
 
-    # Reddedilen bilinenler burada tutulur ve hata olarak hesaba katılır.
+    # Keep rejected known samples here so they count as errors.
     known_f1 = f1_score(y[is_known], final_predictions[is_known],
                        labels=known.tolist(), average="macro", zero_division=0)
     closed_f1 = f1_score(y[is_known], predictions[is_known],

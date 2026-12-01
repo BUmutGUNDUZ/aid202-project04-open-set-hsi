@@ -60,7 +60,7 @@ Run these commands from the repository root after installing the shared environm
 - `examples/example_usage.py`: demonstrates the inputs and outputs using small synthetic arrays. Its CSV is written to `data/processed/evaluation_demo/demo_metrics.csv`, which is ignored by Git. These values are not Pavia results.
 - `tests/test_evaluation.py`: checks hand-calculated metrics, threshold ties, background exclusion, and invalid inputs.
 
-The source files include Turkish explanations. Import the functions in experiment code with:
+The source files include English explanations. Import the functions in experiment code with:
 
 ```python
 from src.evaluation import calibrate_threshold, evaluate_open_set
@@ -76,7 +76,7 @@ Label 0 is excluded. Every declared known class must occur in validation, and ev
 
 `src/methods.py` provides `PCADetector`, `MahalanobisDetector`, and `WeightedScoreCombiner`. Feature detectors learn from known training samples only. The combiner accepts ready-made centroid and PCA scores, so the teammate's centroid implementation can be connected without duplicating it.
 
-See [the method guide](METHODS.md) for Turkish explanations, formulas, input contracts, provisional settings, and integration with evaluation.
+See [the method guide](METHODS.md) for method descriptions, formulas, input contracts, provisional settings, and integration with evaluation.
 
 ```powershell
 .\.venv\Scripts\python.exe -m examples.methods_example
