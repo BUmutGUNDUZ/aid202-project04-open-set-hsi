@@ -4,7 +4,7 @@ AID202, Fall 2026. Team: Baki Umut Gündüz and Sude Gündüz.
 
 ## Current status
 
-The repository contains the shared environment and project structure. Experiment code, final spatial splits, withheld-class scenarios, and training budgets still need to be implemented or agreed upon. No experimental results are claimed yet.
+The repository contains the shared environment, project structure, and evaluation utilities with a synthetic usage example and automated checks. Model and experiment code, final spatial splits, withheld-class scenarios, and training budgets still need to be implemented or agreed upon. No experimental results are claimed yet.
 
 ## Goal and planned comparisons
 
@@ -47,11 +47,38 @@ The original `PaviaU.mat` and `PaviaU_gt.mat` files are included under `data/raw
 
 See [experiment decisions](configs/README.md), [result format](results/README.md), and [collaboration steps](CONTRIBUTING.md).
 
+## Evaluation utilities
+
+Run these commands from the repository root after installing the shared environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m examples.example_usage
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+- `src/evaluation.py`: calibrates a rejection threshold on known validation pixels and computes open-set metrics on test pixels.
+- `examples/example_usage.py`: demonstrates the inputs and outputs using small synthetic arrays. Its CSV is written to `data/processed/evaluation_demo/demo_metrics.csv`, which is ignored by Git. These values are not Pavia results.
+- `tests/test_evaluation.py`: checks hand-calculated metrics, threshold ties, background exclusion, and invalid inputs.
+
+The source files include Turkish explanations. Import the functions in experiment code with:
+
+```python
+from src.evaluation import calibrate_threshold, evaluate_open_set
+```
+
+Supply one-dimensional arrays in the same pixel order. Pass the classifier's known-class predictions **before rejection** and continuous anomaly scores where higher means more unknown. For the RF confidence baseline, use `1 - predict_proba(X).max(axis=1)` as the anomaly score.
+
+Calibrate using known validation labels and scores only, then pass the returned fixed threshold to test evaluation. Rejection uses `score > threshold`. Calibration permits at most `floor(0.05 * n_val_known)` rejections by default; tied scores or small validation sets may produce a lower validation rejection rate. This does not guarantee a 5% rejection rate on test data.
+
+Label 0 is excluded. Every declared known class must occur in validation, and every declared known and unknown class must occur in test. Invalid or missing-class inputs raise errors so split problems are visible. These utilities evaluate predictions; they do not train models or define the final splits and scenarios.
+
 ## Folders
 
 | Folder | Purpose |
 | --- | --- |
 | `src/` | Implementation |
+| `examples/` | Synthetic usage examples |
+| `tests/` | Automated evaluation checks |
 | `configs/` | Shared settings and split definitions |
 | `notebooks/` | Exploration |
 | `data/raw/` | The two versioned original Pavia University files |
