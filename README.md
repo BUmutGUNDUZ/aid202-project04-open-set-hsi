@@ -4,7 +4,7 @@ AID202, Fall 2026. Team: Baki Umut Gündüz and Sude Gündüz.
 
 ## Current status
 
-The repository contains the shared environment, evaluation utilities, PCA and regularized Mahalanobis detectors, and a configurable centroid/PCA score combiner. Synthetic examples and automated checks are included. Final spatial splits, withheld-class scenarios, training budgets, and the real-data experiment runner still need to be implemented or agreed upon. Detector defaults are provisional; no Pavia experimental results are claimed yet.
+The repository contains the shared environment, evaluation utilities, PCA and regularized Mahalanobis detectors, and a configurable centroid/PCA score combiner. Synthetic examples and automated checks are included. The shared scenario, budget, seed, and method settings are recorded in [the experiment protocol](configs/README.md). The shared spatial indices are awaiting upload, and the real-data experiment runner remains to be integrated. No Pavia experimental results are claimed yet.
 
 ## Goal and planned comparisons
 
@@ -60,7 +60,7 @@ Run these commands from the repository root after installing the shared environm
 - `examples/example_usage.py`: demonstrates the inputs and outputs using small synthetic arrays. Its CSV is written to `data/processed/evaluation_demo/demo_metrics.csv`, which is ignored by Git. These values are not Pavia results.
 - `tests/test_evaluation.py`: checks hand-calculated metrics, threshold ties, background exclusion, and invalid inputs.
 
-The source files include English explanations. Import the functions in experiment code with:
+Import the evaluation functions in experiment code with:
 
 ```python
 from src.evaluation import calibrate_threshold, evaluate_open_set
@@ -76,14 +76,14 @@ Label 0 is excluded. Every declared known class must occur in validation, and ev
 
 `src/methods.py` provides `PCADetector`, `MahalanobisDetector`, and `WeightedScoreCombiner`. Feature detectors learn from known training samples only. The combiner accepts ready-made centroid and PCA scores, so the teammate's centroid implementation can be connected without duplicating it.
 
-See [the method guide](METHODS.md) for method descriptions, formulas, input contracts, provisional settings, and integration with evaluation.
+See [the method guide](METHODS.md) for method descriptions, formulas, input contracts, shared settings, and integration with evaluation.
 
 ```powershell
 .\.venv\Scripts\python.exe -m examples.methods_example
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-The example uses synthetic 103-feature data. Its outputs under `data/processed/methods_demo/` are ignored by Git and must not be reported as Pavia results. Spatial splits and shared experiment decisions are not set by this example.
+The example uses synthetic 103-feature data with the shared 100-tree RF, 95% PCA variance target, and 100 known validation samples per class. It demonstrates one 10-sample-per-class training run with seed 0. Its outputs under `data/processed/methods_demo/` are ignored by Git and must not be reported as Pavia results. Spatial splits and shared experiment decisions are not set by this example.
 
 ## Folders
 

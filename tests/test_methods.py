@@ -153,6 +153,19 @@ class CombinerTests(unittest.TestCase):
 
 
 class IntegrationTests(unittest.TestCase):
+    def test_centroid_adapter_uses_retained_pca_coordinates(self):
+        from examples.methods_example import _demo_centroid_scores
+
+        X = np.array([[-2., 0.], [-1., 0.], [1., 0.], [2., 0.]])
+        y = np.array([1, 1, 2, 2])
+        pca = PCADetector(1, standardize=False).fit(X, y)
+        queries = np.array([[0., 0.], [0., 100.]])
+        val_scores, test_scores = _demo_centroid_scores(pca, X, y, queries, queries)
+        # Residual direction changes PCA error but not distance in retained space.
+        np.testing.assert_allclose(val_scores, [1.5, 1.5])
+        np.testing.assert_allclose(test_scores, val_scores)
+        np.testing.assert_allclose(pca.score(queries), [0, 5000])
+
     def test_all_methods_connect_to_existing_evaluation(self):
         from examples.methods_example import run_demo
 
@@ -162,7 +175,16 @@ class IntegrationTests(unittest.TestCase):
         for row in rows:
             with self.subTest(method=row['method']):
                 self.assertEqual(row['n_train'], 80)
-                self.assertEqual(row['n_val_known'], 200)
+                self.assertEqual(row['n_val_known'], 800)
+                self.assertEqual(row['validation_per_class'], 100)
+                self.assertEqual(row['rf_n_estimators'], 100)
+                self.assertEqual(row['pca_variance_target'], 0.95)
+                self.assertGreater(row['pca_n_components'], 0)
+                self.assertLess(row['pca_n_components'], 103)
+                self.assertEqual(row['centroid_space'], 'standardized_pca')
+                self.assertEqual(row['rx_mode'], 'global')
+                self.assertEqual(row['centroid_weight'], 0.5)
+                self.assertEqual(row['score_normalization'], 'zscore')
                 self.assertEqual(row['n_test_known'], 80)
                 self.assertEqual(row['n_test_unknown'], 20)
                 self.assertLessEqual(row['actual_val_false_rejection_rate'], 0.05)

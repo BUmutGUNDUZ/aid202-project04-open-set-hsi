@@ -6,7 +6,7 @@ Exclude label 0 and withheld classes from training data.
 
 The combiner takes scores from two methods rather than pixel features.
 Learn normalization from known reference scores only; never refit on test data.
-Defaults are starting settings, not finalized shared experiment decisions.
+Defaults follow the shared method settings recorded in configs/README.md.
 """
 
 import numbers
@@ -65,8 +65,9 @@ class PCADetector(_FeatureDetector):
 
     n_components: A positive integer or an explained-variance target in (0, 1).
     For example, 0.95 retains components explaining at least 95% of training
-    variance. With standardize=True, compute errors in the standardized space
-    learned from training data; otherwise use centered raw measurements.
+    variance, as selected for the shared experiments. With standardize=True,
+    compute mean squared errors in the standardized space learned from training
+    data; otherwise report errors in squared raw measurement units.
 
     PCA retaining all features can reconstruct any input. Reject that setting
     instead of silently returning an ineffective rejection score.
@@ -114,7 +115,7 @@ class MahalanobisDetector(_FeatureDetector):
 
     mode='global': one distribution for all known training samples (RX style).
     mode='classwise': one distribution per class; return the smallest distance.
-    These are different methods; state explicitly which one is reported.
+    The shared experiments use global mode; classwise is an optional variant.
 
     Ledoit-Wolf regularizes covariance estimation with limited samples.
     Add ridge times the mean variance to the diagonal to avoid zero distance
@@ -192,12 +193,11 @@ class WeightedScoreCombiner(BaseEstimator):
     'none': combine without scaling. Use a scale of 1 for constant reference
     components; inspect constant_components_ to identify them.
 
-    Known validation samples are the suggested reference. This only determines
-    the score transformation, without adding training data to PCA or RF.
-    Calibrate the threshold on known validation data as well. Never fit on
-    unknown or test scores. Weight 0.5 and zscore are starting options, not
-    finalized experiment settings. This class does not retrain or modify
-    the teammate's centroid method.
+    The shared protocol uses known validation samples as the reference,
+    zscore normalization, and weight 0.5. This determines the score transformation
+    without adding training data to PCA or RF. Calibrate the threshold on known
+    validation data as well. Never fit on unknown or test scores. This class
+    consumes centroid scores without retraining the centroid method.
     """
 
     def __init__(self, centroid_weight=0.5, normalization='zscore'):

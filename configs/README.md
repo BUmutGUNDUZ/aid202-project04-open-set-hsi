@@ -1,23 +1,78 @@
-# Experiment decisions
+# Shared experiment protocol
 
-Create the executable experiment configuration only after agreeing on the pending items. This file documents the contract; it is not a finalized split or a runnable experiment.
+These are the current settings agreed for the first Pavia University
+experiments. Shared spatial indices and the real-data runner are not yet
+included in this branch. This document records settings, not completed runs.
 
-## Agreed starting protocol
+## Scenarios
 
-- Random seeds: 0, 1, 2.
-- Number of training budgets: three. Exact counts remain pending.
-- Higher anomaly score means more unknown.
-- Target known-validation rejection rate: 0.05.
-- Label 0 is excluded from evaluation.
+| Scenario | Withheld unknown class | Known classes |
+| --- | --- | --- |
+| A | Bitumen (7) | All other labeled classes |
+| B | Painted metal sheets (5) | All other labeled classes |
 
-## Decisions to save before the main runs
+Each scenario withholds one class, leaving eight known classes. The pair
+contrasts a surface with a close known spectral counterpart (Bitumen versus
+Asphalt) with a more distinct material category. This motivates testing
+different similarity conditions; it does not guarantee an easy/hard ordering.
+Label 0 is unlabeled and never becomes the unknown class. Withheld-class
+pixels must not enter training or validation in their respective scenario.
 
-1. Spatial block size, any buffer rule, partition indices and a stable split identifier.
-2. Withheld class IDs and the known class IDs for every scenario.
-3. Exact training budgets, whether they are per class or total, and validation label counts.
-4. Whether seeds change training subsamples, classifier randomness or spatial partitions. Record these separately if more than one source varies.
-5. Shared train/validation/test indices. For a scenario, budget and seed, reuse these indices for every method.
-6. Scaling, centroid feature space, PCA settings and regularized covariance settings.
-7. Combined-score normalization and weights. Do not select these using unknown test examples.
+## Spatial partition and sampling
 
-The planned `splits.json` should store real indices or unambiguous block definitions, not just percentages. Check class counts in each partition and ensure unknown classes never enter training or validation.
+| Setting | Value |
+| --- | --- |
+| Block dimensions | 30 x 30 pixels |
+| Target train/validation/test proportions | 60% / 20% / 20% |
+| Buffer width | 3 pixels |
+| Fixed spatial seed | 81 |
+| Experiment seeds | 0, 1, 2 |
+| Training budgets | 10, 30, 100 labeled pixels per known class |
+| Training totals per scenario | 80, 240, 800 |
+| Validation samples | 100 per known class; 800 per scenario |
+
+Save exact partition indices, excluded buffer pixels, block assignments,
+buffer semantics, and a stable split identifier in the shared split artifact.
+Both teammates must load that artifact instead of independently reconstructing
+the split from percentages. Check class counts after buffering. Actual pixel
+proportions may differ from the target allocation.
+
+Keep the spatial partition fixed. Experiment seeds change training subsamples
+and RF randomness. For a seed, the 10-sample training subset is contained in
+the 30-sample subset, which is contained in the 100-sample subset, per class.
+Validation sampling uses a separate fixed seed recorded with the shared
+indices; validation samples remain unchanged across budgets and experiment
+seeds. Report training and validation label counts separately.
+
+## Method settings
+
+| Method or operation | Shared setting |
+| --- | --- |
+| Random Forest | 100 trees; experiment seed controls randomness |
+| Band scaling | StandardScaler fitted on budgeted known training samples |
+| Global PCA | 95% explained training variance; no whitening |
+| Centroid distance | Nearest known-class centroid, Euclidean distance in standardized PCA space |
+| PCA unknownness score | Mean squared reconstruction error in standardized band space |
+| RX | Global Ledoit-Wolf covariance in standardized 103-band space; relative diagonal ridge 1e-6 |
+| Combined score | Known-validation z-score normalization; centroid/PCA weights 0.5 / 0.5 |
+| Score direction | Higher means more unknown |
+| Rejection threshold | Calibrated only on known validation data; at most 5% rejection |
+
+For centroid distance, standardize input bands first, then apply PCA; do not
+add another scaling or whitening step to the PCA coordinates. Share the same
+fitted scaler/PCA with the reconstruction method. Record the actual retained
+PCA dimension per run. The same RF predictions are used by all rejection
+methods in a given run. No unknown/test data may fit preprocessing, models,
+score normalization, or rejection thresholds.
+
+## Evaluation and first integration run
+
+Report unknown-detection AUROC, known-class macro-F1, unknown precision/recall,
+and known-class false-rejection rate. Rejected known pixels count as errors.
+Test false rejection is measured separately from the validation target.
+Summarize variability across matching experiment seeds; keep scenarios and
+budgets separate. Record settings, sample counts, split ID, and code version.
+
+Once the shared split is available, run one scenario, one training budget,
+and seed 0 through the complete pipeline before the full experiment grid.
+No model-performance claim is made until those real-data runs are completed.

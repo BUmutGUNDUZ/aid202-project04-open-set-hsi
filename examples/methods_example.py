@@ -2,6 +2,7 @@
 
 Run from the repository root: python -m examples.methods_example
 Class IDs here are fictional and do not represent actual Pavia classes.
+Method settings follow the shared protocol; spatial splits are not simulated.
 """
 
 import csv
@@ -10,7 +11,6 @@ from pathlib import Path
 
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.preprocessing import StandardScaler
 
 from src.evaluation import calibrate_threshold, evaluate_open_set
 from src.methods import PCADetector, MahalanobisDetector, WeightedScoreCombiner
@@ -28,7 +28,7 @@ def _synthetic_data():
         return X, y
 
     X_train, y_train = known_set(10)
-    X_val, y_val = known_set(25)
+    X_val, y_val = known_set(100)
     X_known, y_known = known_set(10)
     # The novel direction appears only in test data and is never passed to model.fit.
     X_unknown = rng.normal(size=(20, 3)) @ basis[:, :3].T + 3 * basis[:, 3]
@@ -37,19 +37,21 @@ def _synthetic_data():
     return X_train, y_train, X_val, y_val, X_test, y_test
 
 
-def _demo_centroid_scores(X_train, y_train, X_val, X_test):
-    """Demo-only nearest-centroid scores; replace with the teammate's method.
+def _demo_centroid_scores(pca, X_train, y_train, X_val, X_test):
+    """Demo adapter for Euclidean distance in the shared standardized PCA space.
 
-    Learn standardization and centroids from the same 80 training samples.
-    This is an example of supplying existing scores to the combiner,
-    not the final centroid method used in the actual experiments.
+    Reuse the reconstruction detector's scaler and PCA fitted on the same
+    80 known training samples. Do not rescale or whiten PCA coordinates.
+    Connect the shared centroid implementation for the actual Pavia runs.
     """
-    scaler = StandardScaler().fit(X_train)
-    Z_train = scaler.transform(X_train)
+    def transform(X):
+        return pca.pca_.transform(pca.scaler_.transform(X))
+
+    Z_train = transform(X_train)
     centroids = np.asarray([Z_train[y_train == c].mean(axis=0) for c in np.unique(y_train)])
 
     def score(X):
-        differences = scaler.transform(X)[:, None, :] - centroids[None, :, :]
+        differences = transform(X)[:, None, :] - centroids[None, :, :]
         return np.sqrt(np.sum(differences ** 2, axis=2)).min(axis=1)
 
     return score(X_val), score(X_test)
@@ -59,11 +61,11 @@ def run_demo():
     X_train, y_train, X_val, y_val, X_test, y_test = _synthetic_data()
     known_classes = np.arange(1, 9)
     unknown_classes = [9]
-    rf = RandomForestClassifier(n_estimators=50, random_state=0, n_jobs=1).fit(X_train, y_train)
+    rf = RandomForestClassifier(n_estimators=100, random_state=0, n_jobs=1).fit(X_train, y_train)
     predictions = rf.predict(X_test)
-    pca = PCADetector(n_components=3, standardize=True).fit(X_train, y_train)
+    pca = PCADetector(n_components=0.95, standardize=True).fit(X_train, y_train)
     mahalanobis = MahalanobisDetector(mode='global', standardize=True).fit(X_train, y_train)
-    centroid_val, centroid_test = _demo_centroid_scores(X_train, y_train, X_val, X_test)
+    centroid_val, centroid_test = _demo_centroid_scores(pca, X_train, y_train, X_val, X_test)
     pca_val, pca_test = pca.score(X_val), pca.score(X_test)
 
     # Learn score normalization from known validation samples only.
@@ -91,6 +93,14 @@ def run_demo():
             'seed': 0,
             'method': method,
             'n_train': len(y_train),
+            'validation_per_class': 100,
+            'rf_n_estimators': rf.n_estimators,
+            'pca_variance_target': pca.n_components,
+            'pca_n_components': pca.n_components_,
+            'centroid_space': 'standardized_pca',
+            'rx_mode': mahalanobis.mode,
+            'centroid_weight': combiner.centroid_weight,
+            'score_normalization': combiner.normalization,
             **calibration,
             **metrics,
         })
@@ -105,7 +115,7 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    print('SYNTHETIC DEMO ONLY - these are not Pavia results or final experiment settings.')
+    print('SYNTHETIC DEMO ONLY - shared method settings, synthetic data; not Pavia results.')
     for row in rows:
         print(f"{row['method']}: AUROC={row['auroc']:.3f}, "
               f"known macro-F1={row['known_macro_f1']:.3f}, "
