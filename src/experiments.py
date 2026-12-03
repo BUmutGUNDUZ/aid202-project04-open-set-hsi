@@ -20,10 +20,21 @@ from .baselines import (
 )
 from .evaluation import calibrate_threshold, evaluate_open_set
 import subprocess
+from .methods import (
+    MahalanobisDetector,
+    WeightedScoreCombiner
+)
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 RESULTS_DIR = ROOT_DIR / "results"
 TARGET_FRR = 0.05
+METHODS = (
+    "rf_confidence",
+    "centroid_distance",
+    "pca_reconstruction",
+    "rx_mahalanobis",
+    "combined"
+)
 
 def get_code_version():
     """Return the Git commit identifier for the experiment code."""
@@ -160,6 +171,8 @@ def validate_scores(scores, labels, bounded=True):
     if bounded:
         assert np.all((scores >= 0) & (scores <= 1))
 
+
+
 def evaluate_rejection(data, known_predictions, val_scores, test_scores):
     """Calibrate on known validation data and evaluate fixed test scores."""
     calibration = calibrate_threshold(
@@ -196,111 +209,180 @@ def evaluate_rejection(data, known_predictions, val_scores, test_scores):
     return {**calibration, **metrics, **counts}
 
 
-def run_rf_experiment(scenario, budget, seed):
-    """Run one RF confidence experiment without changing its protocol."""
-    data = prepare_experiment_data(scenario, budget, seed)
-    model, known_predictions = run_rf_baseline(data)
-    assert np.array_equal(model.classes_, np.array(data["known_classes"]))
-    assert len(known_predictions) == len(data["y_test"])
-    assert np.all(np.isin(known_predictions, data["known_classes"]))
-    closed_results = evaluate_closed_set(data, known_predictions)
-    val_scores = rf_confidence_scores(model, data["X_val"])
-    test_scores = rf_confidence_scores(model, data["X_test"])
-    validate_scores(val_scores, data["y_val"])
-    validate_scores(test_scores, data["y_test"])
-    rejection_results = evaluate_rejection(
-        data, known_predictions, val_scores, test_scores
-    )
-    assert np.isclose(
-        rejection_results["closed_set_known_macro_f1"],
-        closed_results["closed_set_known_macro_f1"],
-    )
-    results = {
-        "method": "rf_confidence",
-        "split_id": data["split_id"],
-        "scenario": data["scenario"],
-        "withheld_classes": json.dumps(data["unknown_classes"]),
-        "budget": data["budget"],
-        "seed": data["seed"],
-        "n_estimators": len(model.estimators_),
-        "model_settings": json.dumps(model.get_params(), sort_keys=True),
-        "score_definition": "1 - max_predict_proba",
-        "input_features": model.n_features_in_,
-        "preprocessing": "none",
-        "rejection_rule": "score > threshold",
-        "known_classes": json.dumps(data["known_classes"]),
-        "python_version": platform.python_version(),
-        "numpy_version": np.__version__,
-        "sklearn_version": sklearn.__version__,
-        "code_commit": get_code_version(),
-        "n_train": len(data["y_train"]),
-        "n_val": len(data["y_val"]),
-        "n_test": len(data["y_test"]),
-        "closed_set_accuracy": closed_results["accuracy"],
-        **rejection_results,
+def compute_method_scores(data, model, methods):
+    """Compute requested anomaly scores using shared fitted models."""
+
+    scores = {}
+
+    X_train = data["X_train"]
+    y_train = data["y_train"]
+    X_val = data["X_val"]
+    X_test = data["X_test"]
+
+    if "rf_confidence" in methods:
+        scores["rf_confidence"] = {
+            "val": rf_confidence_scores(model, X_val),
+            "test": rf_confidence_scores(model, X_test),
+            "settings": {
+                "score_definition": "1 - max_predict_proba",
+                "preprocessing": "none"
+            }
+        }
+
+    pca_methods = {
+        "centroid_distance",
+        "pca_reconstruction",
+        "combined"
     }
-    return results, closed_results["classification_report"]
+
+    if pca_methods.intersection(methods):
+
+        detector = CentroidDetector(
+            n_components=0.95,
+            standardize=True
+        ).fit(X_train, y_train)
+
+        assert np.array_equal(
+            detector.classes_,
+            np.array(data["known_classes"])
+        )
+
+        pca_settings = {
+            "preprocessing": "StandardScaler + PCA",
+            "pca_variance_target": 0.95,
+            "pca_n_components": detector.n_components_,
+            "pca_explained_variance": float(
+                detector.pca_.explained_variance_ratio_.sum()
+            )
+        }
+
+        if (
+            "centroid_distance" in methods
+            or "combined" in methods
+        ):
+            centroid_val = detector.score(X_val)
+            centroid_test = detector.score(X_test)
+
+            scores["centroid_distance"] = {
+                "val": centroid_val,
+                "test": centroid_test,
+                "settings": {
+                    **pca_settings,
+                    "score_definition":
+                        "minimum Euclidean distance to class centroids"
+                }
+            }
+
+        if (
+            "pca_reconstruction" in methods
+            or "combined" in methods
+        ):
+            pca_val = detector.reconstruction_scores(X_val)
+            pca_test = detector.reconstruction_scores(X_test)
+
+            scores["pca_reconstruction"] = {
+                "val": pca_val,
+                "test": pca_test,
+                "settings": {
+                    **pca_settings,
+                    "score_definition":
+                        "mean squared reconstruction error in standardized space"
+                }
+            }
+
+        if "combined" in methods:
+
+            combiner = WeightedScoreCombiner(
+                centroid_weight=0.5,
+                normalization="zscore"
+            ).fit(centroid_val, pca_val)
+
+            scores["combined"] = {
+                "val": combiner.score(
+                    centroid_val, pca_val
+                ),
+                "test": combiner.score(
+                    centroid_test, pca_test
+                ),
+                "settings": {
+                    **pca_settings,
+                    "score_definition":
+                        "weighted sum of normalized centroid and PCA scores",
+                    "normalization": "zscore",
+                    "normalization_reference": "known validation",
+                    "centroid_weight": 0.5,
+                    "pca_weight": 0.5,
+                    "normalization_means": json.dumps(
+                        combiner.scaler_.mean_.tolist()
+                    ),
+                    "normalization_scales": json.dumps(
+                        combiner.scaler_.scale_.tolist()
+                    ),
+                    "constant_components": json.dumps(
+                        combiner.constant_components_.tolist()
+                    )
+                }
+            }
+
+    if "rx_mahalanobis" in methods:
+
+        detector = MahalanobisDetector(
+            mode="global",
+            standardize=True,
+            ridge=1e-6
+        ).fit(X_train, y_train)
+
+        scores["rx_mahalanobis"] = {
+            "val": detector.score(X_val),
+            "test": detector.score(X_test),
+            "settings": {
+                "score_definition":
+                    "global squared Mahalanobis distance",
+                "preprocessing": "StandardScaler",
+                "covariance_estimator": "LedoitWolf",
+                "mode": "global",
+                "ridge": 1e-6
+            }
+        }
+
+    return {
+        method: scores[method]
+        for method in methods
+    }
 
 
-def run_centroid_experiment(scenario, budget, seed):
-    """Run nearest-centroid rejection with shared RF predictions."""
+def run_experiments(scenario, budget, seed, methods=METHODS):
+    """Run multiple rejection methods with shared RF predictions."""
+
+    methods = tuple(methods)
+
+    if not methods or any(m not in METHODS for m in methods):
+        raise ValueError("Invalid experiment methods.")
 
     data = prepare_experiment_data(scenario, budget, seed)
 
     model, known_predictions = run_rf_baseline(data)
+
+    assert np.array_equal(
+        model.classes_,
+        np.array(data["known_classes"])
+    )
+
+    assert len(known_predictions) == len(data["y_test"])
+
+    assert np.all(
+        np.isin(known_predictions, data["known_classes"])
+    )
 
     closed_results = evaluate_closed_set(
         data, known_predictions
     )
 
-    detector = CentroidDetector(
-        n_components=0.95,
-        standardize=True
+    method_scores = compute_method_scores(
+        data, model, methods
     )
 
-    detector.fit(
-        data["X_train"],
-        data["y_train"]
-    )
-
-    assert np.array_equal(
-        detector.classes_,
-        np.array(data["known_classes"])
-    )
-
-    assert np.array_equal(
-        model.classes_,
-        detector.classes_
-    )
-
-    val_scores = detector.score(data["X_val"])
-    test_scores = detector.score(data["X_test"])
-
-    validate_scores(
-        val_scores, data["y_val"], bounded=False
-    )
-
-    validate_scores(
-        test_scores, data["y_test"], bounded=False
-    )
-
-    assert np.all(val_scores >= 0)
-    assert np.all(test_scores >= 0)
-
-    rejection_results = evaluate_rejection(
-        data,
-        known_predictions,
-        val_scores,
-        test_scores
-    )
-
-    assert np.isclose(
-        rejection_results["closed_set_known_macro_f1"],
-        closed_results["closed_set_known_macro_f1"]
-    )
-
-    results = {
-        "method": "centroid_distance",
+    common_results = {
         "split_id": data["split_id"],
         "scenario": data["scenario"],
         "withheld_classes": json.dumps(data["unknown_classes"]),
@@ -310,17 +392,7 @@ def run_centroid_experiment(scenario, budget, seed):
         "model_settings": json.dumps(
             model.get_params(), sort_keys=True
         ),
-        "detector_settings": json.dumps(
-            detector.get_params(), sort_keys=True
-        ),
-        "score_definition": "minimum Euclidean distance to class centroids",
         "input_features": model.n_features_in_,
-        "preprocessing": "StandardScaler + PCA",
-        "pca_variance_target": 0.95,
-        "pca_n_components": detector.n_components_,
-        "pca_explained_variance": float(
-            detector.pca_.explained_variance_ratio_.sum()
-        ),
         "rejection_rule": "score > threshold",
         "known_classes": json.dumps(data["known_classes"]),
         "python_version": platform.python_version(),
@@ -330,12 +402,74 @@ def run_centroid_experiment(scenario, budget, seed):
         "n_train": len(data["y_train"]),
         "n_val": len(data["y_val"]),
         "n_test": len(data["y_test"]),
-        "closed_set_accuracy": closed_results["accuracy"],
-        **rejection_results,
+        "closed_set_accuracy": closed_results["accuracy"]
     }
 
-    return results, closed_results["classification_report"]
+    all_results = []
 
+    for method, score_data in method_scores.items():
+
+        val_scores = score_data["val"]
+        test_scores = score_data["test"]
+
+        bounded = method == "rf_confidence"
+
+        validate_scores(
+            val_scores, data["y_val"], bounded=bounded
+        )
+
+        validate_scores(
+            test_scores, data["y_test"], bounded=bounded
+        )
+
+        if method != "combined":
+            assert np.all(val_scores >= 0)
+            assert np.all(test_scores >= 0)
+
+        rejection_results = evaluate_rejection(
+            data,
+            known_predictions,
+            val_scores,
+            test_scores
+        )
+
+        assert np.isclose(
+            rejection_results["closed_set_known_macro_f1"],
+            closed_results["closed_set_known_macro_f1"]
+        )
+
+        results = {
+            "method": method,
+            **common_results,
+            **score_data["settings"],
+            **rejection_results
+        }
+
+        all_results.append(results)
+
+    return all_results, closed_results["classification_report"]
+
+
+def run_rf_experiment(scenario, budget, seed):
+    """Run RF confidence rejection only."""
+
+    results, report = run_experiments(
+        scenario, budget, seed,
+        methods=("rf_confidence",)
+    )
+
+    return results[0], report
+
+
+def run_centroid_experiment(scenario, budget, seed):
+    """Run centroid distance rejection only."""
+
+    results, report = run_experiments(
+        scenario, budget, seed,
+        methods=("centroid_distance",)
+    )
+
+    return results[0], report
 
 def print_results(results, class_report):
     """Print the essential metrics and class-wise closed-set report."""
@@ -359,7 +493,7 @@ def main():
 
     parser.add_argument(
         "--method",
-        choices=["rf_confidence", "centroid_distance"],
+        choices=[*METHODS, "all"],
         default="rf_confidence"
     )
 
@@ -377,21 +511,28 @@ def main():
 
     args = parser.parse_args()
 
-    runners = {
-        "rf_confidence": run_rf_experiment,
-        "centroid_distance": run_centroid_experiment
-    }
-
-    results, class_report = runners[args.method](
-        args.scenario,
-        args.budget,
-        args.seed
+    methods = (
+        METHODS if args.method == "all"
+        else (args.method,)
     )
 
-    print_results(results, class_report)
+    all_results, class_report = run_experiments(
+        args.scenario,
+        args.budget,
+        args.seed,
+        methods=methods
+    )
 
-    print("\nResults saved to:", save_experiment_results(results))
+    for results in all_results:
 
+        print("\n" + "=" * 60)
+
+        print_results(results, class_report)
+
+        print(
+            "\nResults saved to:",
+            save_experiment_results(results)
+        )
 
 if __name__ == "__main__":
     main()
