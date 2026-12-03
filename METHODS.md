@@ -3,15 +3,15 @@
 The implementation provides PCA reconstruction error, regularized Mahalanobis
 distance, and a centroid/PCA score combiner. The current shared settings are
 recorded in [the experiment protocol](configs/README.md). The shared spatial
-indices are awaiting upload; this branch does not yet contain completed Pavia
-experiments or a real-data experiment runner.
+indices are available. See ANOMALY_RUNS.md for the real-data runner and analyses.
+Synthetic examples remain separate from real results.
 
 ## Run the checks and synthetic example
 
 Run from the repository root using the existing environment:
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m examples.methods_example
 ```
 
@@ -122,8 +122,8 @@ run. The API retains configurable weights and a `none` normalization option
 for controlled checks; the main comparison uses z-score and equal weights.
 
 The synthetic example contains a small centroid adapter to demonstrate this
-interface. Real experiments will connect the shared centroid implementation
-after the data/baseline work is integrated.
+interface. Real experiments currently use an explicitly labeled reference adapter for
+the same formula; verify equivalence when the dedicated centroid module arrives.
 
 ## 4. Evaluation and input rules
 

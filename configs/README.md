@@ -1,8 +1,8 @@
 # Shared experiment protocol
 
 These are the current settings agreed for the first Pavia University
-experiments. Shared spatial indices and the real-data runner are not yet
-included in this branch. This document records settings, not completed runs.
+experiments. Shared indices are saved in configs/splits.json. The real-data runner audits
+them before fitting; see ANOMALY_RUNS.md. Settings are separate from result claims.
 
 ## Scenarios
 
@@ -40,7 +40,7 @@ proportions may differ from the target allocation.
 Keep the spatial partition fixed. Experiment seeds change training subsamples
 and RF randomness. For a seed, the 10-sample training subset is contained in
 the 30-sample subset, which is contained in the 100-sample subset, per class.
-Validation sampling uses a separate fixed seed recorded with the shared
+Validation sampling uses fixed seed 123, recorded with the shared
 indices; validation samples remain unchanged across budgets and experiment
 seeds. Report training and validation label counts separately.
 
