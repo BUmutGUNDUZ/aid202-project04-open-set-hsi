@@ -13,7 +13,11 @@ from sklearn.metrics import accuracy_score, f1_score, classification_report
 
 from .data import load_dataset, get_labeled_pixels
 from .splits import load_experiment_splits
-from .baselines import train_random_forest, rf_confidence_scores
+from .baselines import (
+    train_random_forest,
+    rf_confidence_scores,
+    CentroidDetector
+)
 from .evaluation import calibrate_threshold, evaluate_open_set
 import subprocess
 
@@ -147,12 +151,14 @@ def save_experiment_results(results):
     return output_path
 
 
-def validate_scores(scores, labels):
-    """Check RF score shape, finiteness and range."""
+def validate_scores(scores, labels, bounded=True):
+    """Validate anomaly scores according to the method."""
+
     assert scores.shape == (len(labels),)
     assert np.all(np.isfinite(scores))
-    assert np.all((scores >= 0) & (scores <= 1))
 
+    if bounded:
+        assert np.all((scores >= 0) & (scores <= 1))
 
 def evaluate_rejection(data, known_predictions, val_scores, test_scores):
     """Calibrate on known validation data and evaluate fixed test scores."""
@@ -236,6 +242,101 @@ def run_rf_experiment(scenario, budget, seed):
     return results, closed_results["classification_report"]
 
 
+def run_centroid_experiment(scenario, budget, seed):
+    """Run nearest-centroid rejection with shared RF predictions."""
+
+    data = prepare_experiment_data(scenario, budget, seed)
+
+    model, known_predictions = run_rf_baseline(data)
+
+    closed_results = evaluate_closed_set(
+        data, known_predictions
+    )
+
+    detector = CentroidDetector(
+        n_components=0.95,
+        standardize=True
+    )
+
+    detector.fit(
+        data["X_train"],
+        data["y_train"]
+    )
+
+    assert np.array_equal(
+        detector.classes_,
+        np.array(data["known_classes"])
+    )
+
+    assert np.array_equal(
+        model.classes_,
+        detector.classes_
+    )
+
+    val_scores = detector.score(data["X_val"])
+    test_scores = detector.score(data["X_test"])
+
+    validate_scores(
+        val_scores, data["y_val"], bounded=False
+    )
+
+    validate_scores(
+        test_scores, data["y_test"], bounded=False
+    )
+
+    assert np.all(val_scores >= 0)
+    assert np.all(test_scores >= 0)
+
+    rejection_results = evaluate_rejection(
+        data,
+        known_predictions,
+        val_scores,
+        test_scores
+    )
+
+    assert np.isclose(
+        rejection_results["closed_set_known_macro_f1"],
+        closed_results["closed_set_known_macro_f1"]
+    )
+
+    results = {
+        "method": "centroid_distance",
+        "split_id": data["split_id"],
+        "scenario": data["scenario"],
+        "withheld_classes": json.dumps(data["unknown_classes"]),
+        "budget": data["budget"],
+        "seed": data["seed"],
+        "n_estimators": len(model.estimators_),
+        "model_settings": json.dumps(
+            model.get_params(), sort_keys=True
+        ),
+        "detector_settings": json.dumps(
+            detector.get_params(), sort_keys=True
+        ),
+        "score_definition": "minimum Euclidean distance to class centroids",
+        "input_features": model.n_features_in_,
+        "preprocessing": "StandardScaler + PCA",
+        "pca_variance_target": 0.95,
+        "pca_n_components": detector.n_components_,
+        "pca_explained_variance": float(
+            detector.pca_.explained_variance_ratio_.sum()
+        ),
+        "rejection_rule": "score > threshold",
+        "known_classes": json.dumps(data["known_classes"]),
+        "python_version": platform.python_version(),
+        "numpy_version": np.__version__,
+        "sklearn_version": sklearn.__version__,
+        "code_commit": get_code_version(),
+        "n_train": len(data["y_train"]),
+        "n_val": len(data["y_val"]),
+        "n_test": len(data["y_test"]),
+        "closed_set_accuracy": closed_results["accuracy"],
+        **rejection_results,
+    }
+
+    return results, closed_results["classification_report"]
+
+
 def print_results(results, class_report):
     """Print the essential metrics and class-wise closed-set report."""
     print(f"{results['method']} | {results['split_id']}")
@@ -255,12 +356,40 @@ def print_results(results, class_report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scenario", choices=["A", "B"], default="A")
-    parser.add_argument("--budget", type=int, choices=[10, 30, 100], default=30)
-    parser.add_argument("--seed", type=int, choices=[0, 1, 2], default=0)
+
+    parser.add_argument(
+        "--method",
+        choices=["rf_confidence", "centroid_distance"],
+        default="rf_confidence"
+    )
+
+    parser.add_argument(
+        "--scenario", choices=["A", "B"], default="A"
+    )
+
+    parser.add_argument(
+        "--budget", type=int, choices=[10, 30, 100], default=30
+    )
+
+    parser.add_argument(
+        "--seed", type=int, choices=[0, 1, 2], default=0
+    )
+
     args = parser.parse_args()
-    results, class_report = run_rf_experiment(args.scenario, args.budget, args.seed)
+
+    runners = {
+        "rf_confidence": run_rf_experiment,
+        "centroid_distance": run_centroid_experiment
+    }
+
+    results, class_report = runners[args.method](
+        args.scenario,
+        args.budget,
+        args.seed
+    )
+
     print_results(results, class_report)
+
     print("\nResults saved to:", save_experiment_results(results))
 
 
