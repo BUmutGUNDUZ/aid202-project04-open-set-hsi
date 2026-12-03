@@ -1,0 +1,12 @@
+{
+  "reference_file": "results/spatial_b30_buf3_seed81/rf_confidence_A_30_0.csv",
+  "reference_code_commit": "4bd06e6246728f5735b2a30dcc2fc36b4ed37e5b",
+  "current_code_commit": "10d5084752420309732576b97d98cc76dab6207f",
+  "note": "Current RF results match the shared runner locally. The previously saved pilot is retained unchanged; cross-run differences are reported, not used for tuning.",
+  "differences": {
+    "auroc": 0.0002751409136168004,
+    "known_macro_f1": 0.00019010435006061588,
+    "unknown_recall": 0.0,
+    "known_false_rejection_rate": -0.00017752529735487466
+  }
+}
