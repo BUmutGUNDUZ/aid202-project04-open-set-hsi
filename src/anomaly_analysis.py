@@ -30,6 +30,11 @@ METRICS = ['auroc', 'known_macro_f1', 'unknown_precision', 'unknown_recall',
            'closed_set_known_macro_f1', 'pca_n_components']
 
 
+def read_metrics(path):
+    # Preserve exact thresholds: rejection is strict and floating-point ties matter.
+    return pd.read_csv(path, float_precision='round_trip')
+
+
 def summarize(frame):
     grouped = frame.groupby(['scenario', 'budget', 'method'])
     counts = grouped['seed'].nunique()
@@ -156,7 +161,7 @@ def main():
     figure_directory = ROOT / 'figures' / config['split_id'] / 'anomaly'
     files = [path for method in METHODS for path in directory.glob(method + '_*_*_*.csv')]
     require(len(files) == 90, 'Expected 5 methods x 18 conditions; run the full grid first')
-    frame = pd.concat([pd.read_csv(p) for p in files], ignore_index=True)
+    frame = pd.concat([read_metrics(p) for p in files], ignore_index=True)
     manifest = json.loads((directory / 'run_manifest.json').read_text())
     require(set(frame.code_commit) == {manifest['code_commit']}, 'Mixed source versions in results')
     require(set(frame.split_id) == {config['split_id']}, 'Mixed spatial splits in results')
@@ -175,7 +180,7 @@ def main():
         ['rejection_rate', 'correct_final_decision_rate']].agg(['mean', 'std']).to_csv(directory / 'per_class_summary.csv')
     pilot_path = ROOT / 'results' / config['split_id'] / 'rf_confidence_A_30_0.csv'
     if pilot_path.exists():
-        pilot = pd.read_csv(pilot_path).iloc[0]
+        pilot = read_metrics(pilot_path).iloc[0]
         current = frame[(frame.method == 'rf_confidence') & (frame.scenario == 'A')
                         & (frame.budget == 30) & (frame.seed == 0)].iloc[0]
         comparison = {'reference_file': pilot_path.relative_to(ROOT).as_posix(),
