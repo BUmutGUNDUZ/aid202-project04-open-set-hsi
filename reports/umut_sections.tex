@@ -103,10 +103,16 @@ were predefined; they do not represent all possible unknown materials.
 Results cannot establish transfer to other scenes, acquisition dates or
 sensors. The label cost of validation is substantial at the smallest budget.
 
-The stored earlier RF pilot differs slightly from the current environment
-(AUROC difference about $2.75\times10^{-4}$). It is preserved unchanged;
-the new runner matches the shared RF implementation locally, and the
-discrepancy is recorded separately rather than tuned away. Before final
-submission, compare the two laptops' source/data/environment records,
-confirm cross-laptop agreement, and assemble these working sections
-with the group's data/setup and complete results narrative.
+All 90 method-condition rows were compared with the saved shared grid.
+For centroid/PCA/RX/combined, unknown-detection AUROC, unknown precision/recall
+and known rejection rates agree within $10^{-12}$. RF differs between saved
+runs: maximum absolute AUROC difference is 0.01104 and unknown-recall
+difference is 0.04839. Small known-F1 differences also affect other methods
+because they use the same RF class predictions. Local reruns of the shared
+pipeline match the audited runner in A/30/0 and B/30/1, including the largest
+cross-run RF discrepancy. Its cause is not yet established; source, data and
+environment records on both laptops require comparison before claiming
+cross-machine reproducibility. Original shared results are preserved and
+differences are recorded; settings were not tuned to force agreement.
+Use one identified result set when assembling the group report. These
+working sections still need the group's data/setup and full narrative.

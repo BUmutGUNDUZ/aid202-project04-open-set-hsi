@@ -1,20 +1,20 @@
 \begin{table*}[t]
 \centering
 \small
-\caption{Fixed spatial split, 30 training labels per known class. AUROC is mean $\pm$ sample SD over three seeds; other metrics are means. Values are rounded. Centroid uses the reference adapter.}
+\caption{Fixed spatial split, 30 training labels per known class. AUROC is mean $\pm$ sample SD over three seeds; other metrics are means. Values are rounded. All methods use the shared baseline implementation.}
 \label{tab:preliminary}
 \begin{tabular}{llrrrrr}
 \hline
 Scenario & Method & AUROC & Known F1 & Unknown P & Unknown R & Known FRR \\
 \hline
 A & RF confidence & $0.5649 \pm 0.0286$ & 0.7139 & 0.0175 & 0.0184 & 0.0905 \\
-A & Centroid reference & $0.2579 \pm 0.0417$ & 0.7040 & 0.0000 & 0.0000 & 0.0382 \\
+A & Centroid distance & $0.2579 \pm 0.0417$ & 0.7040 & 0.0000 & 0.0000 & 0.0382 \\
 A & PCA residual & $0.2379 \pm 0.0138$ & 0.6998 & 0.0027 & 0.0017 & 0.0434 \\
 A & Global RX & $0.2007 \pm 0.0048$ & 0.7039 & 0.0032 & 0.0017 & 0.0376 \\
 A & Combined & $0.1798 \pm 0.0188$ & 0.7074 & 0.0000 & 0.0000 & 0.0387 \\
 \hline
 B & RF confidence & $0.6987 \pm 0.0452$ & 0.6643 & 0.1713 & 0.1828 & 0.0889 \\
-B & Centroid reference & $0.9896 \pm 0.0005$ & 0.6378 & 0.5700 & 0.9871 & 0.0860 \\
+B & Centroid distance & $0.9896 \pm 0.0005$ & 0.6378 & 0.5700 & 0.9871 & 0.0860 \\
 B & PCA residual & $0.9993 \pm 0.0000$ & 0.6439 & 0.7780 & 0.9984 & 0.0328 \\
 B & Global RX & $1.0000 \pm 0.0000$ & 0.6402 & 0.7875 & 1.0000 & 0.0311 \\
 B & Combined & $0.9993 \pm 0.0000$ & 0.6401 & 0.7530 & 0.9984 & 0.0377 \\

@@ -19,6 +19,11 @@ def main():
     summary = pd.read_csv(RESULTS / 'summary.csv', float_precision='round_trip')
     manifest = json.loads((RESULTS / 'run_manifest.json').read_text())
     audit = json.loads((RESULTS / 'split_audit.json').read_text())
+    comparison = json.loads((RESULTS / 'shared_grid_comparison.json').read_text())
+    rf_differences = [item['differences'] for item in comparison['comparisons']
+                      if item['method'] == 'rf_confidence']
+    max_rf_auc = max(abs(item['auroc']) for item in rf_differences)
+    max_rf_recall = max(abs(item['unknown_recall']) for item in rf_differences)
     assert len(summary) == 30 and set(summary.n_seeds) == {3}
     lines = [r'\begin{table*}[t]', r'\centering', r'\small',
              r'\caption{Fixed spatial split, 30 training labels per known class. AUROC is mean $\pm$ sample SD over three seeds; other metrics are means. Values are rounded. All methods use the shared baseline implementation.}',
@@ -71,11 +76,19 @@ def main():
         f"- Test pixels: {audit['scenarios']['A']['n_test']}; unknowns A: {audit['scenarios']['A']['n_test_unknown']}, "
         f"unknowns B: {audit['scenarios']['B']['n_test_unknown']}.", '',
         '## Reproducibility and remaining team work', '',
-        'The earlier committed RF pilot is preserved. Its AUROC differs from '
-        'this environment by about 0.000275; the current runner matches the '
-        'shared RF implementation locally. The cause of the cross-run difference '
-        'is not established. Compare the two laptops before finalizing results; '
-        'see `pilot_comparison.json`. Do not modify the earlier CSV to force agreement.', '',
+        f"All {comparison['conditions_compared']} method-condition rows were compared "
+        'against the saved shared grid. Centroid/PCA/RX/combined unknown-detection '
+        'AUROC, unknown precision/recall and known rejection rates agree within '
+        '1e-12. Small known-F1 differences also occur because all methods use RF '
+        'class predictions. RF results differ across the saved runs: maximum '
+        f'absolute AUROC difference {max_rf_auc:.6f}, and unknown-recall difference '
+        f'{max_rf_recall:.6f}. The current audited runner matches the shared '
+        'runner locally in A/30/0 and B/30/1, including the largest cross-run '
+        'RF discrepancy. Its cause is not established; check source, data and '
+        'environment records on both laptops before claiming cross-machine '
+        'reproducibility. Use one identified result set for group tables; do '
+        'not mix runs or tune scores to force agreement. See '
+        '`shared_grid_comparison.json` for every difference.', '',
         'Centroid and reconstruction scores use the shared CentroidDetector and '
         'the same fitted PCA model. Assemble these sections with the group data/setup '
         'and result narrative in the instructor template. This is not the complete '

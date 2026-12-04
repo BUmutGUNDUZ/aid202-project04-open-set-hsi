@@ -1,6 +1,6 @@
 # Preliminary real-data findings
 
-Source commit: `10d5084752420309732576b97d98cc76dab6207f`. Split: `spatial_b30_buf3_seed81`.
+Source commit: `aa1597de8815838aa03371321eefafc13d6de0e7`. Split: `spatial_b30_buf3_seed81`.
 
 All 18 conditions and five methods were evaluated (90 method-condition rows). All models used budgeted known training samples; calibration used known validation samples only.
 
@@ -9,12 +9,12 @@ All 18 conditions and five methods were evaluated (90 method-condition rows). Al
 | Scenario | Method | AUROC mean +/- SD | Known F1 | Unknown precision | Unknown recall | Known test FRR |
 | --- | --- | --- | --- | --- | --- | --- |
 | A | RF confidence | 0.564942 +/- 0.0286 | 0.7139 | 0.0175 | 0.0184 | 0.0905 |
-| A | Centroid reference | 0.257862 +/- 0.0417 | 0.7040 | 0.0000 | 0.0000 | 0.0382 |
+| A | Centroid distance | 0.257862 +/- 0.0417 | 0.7040 | 0.0000 | 0.0000 | 0.0382 |
 | A | PCA residual | 0.237927 +/- 0.0138 | 0.6998 | 0.0027 | 0.0017 | 0.0434 |
 | A | Global RX | 0.200657 +/- 0.00479 | 0.7039 | 0.0032 | 0.0017 | 0.0376 |
 | A | Combined | 0.179801 +/- 0.0188 | 0.7074 | 0.0000 | 0.0000 | 0.0387 |
 | B | RF confidence | 0.698735 +/- 0.0452 | 0.6643 | 0.1713 | 0.1828 | 0.0889 |
-| B | Centroid reference | 0.989612 +/- 0.000501 | 0.6378 | 0.5700 | 0.9871 | 0.0860 |
+| B | Centroid distance | 0.989612 +/- 0.000501 | 0.6378 | 0.5700 | 0.9871 | 0.0860 |
 | B | PCA residual | 0.999339 +/- 2.97e-05 | 0.6439 | 0.7780 | 0.9984 | 0.0328 |
 | B | Global RX | 0.999999 +/- 4.57e-07 | 0.6402 | 0.7875 | 1.0000 | 0.0311 |
 | B | Combined | 0.999315 +/- 4.49e-05 | 0.6401 | 0.7530 | 0.9984 | 0.0377 |
@@ -37,8 +37,8 @@ All 18 conditions and five methods were evaluated (90 method-condition rows). Al
 
 ## Reproducibility and remaining team work
 
-The earlier committed RF pilot is preserved. Its AUROC differs from this environment by about 0.000275; the current runner matches the shared RF implementation locally. The cause of the cross-run difference is not established. Compare the two laptops before finalizing results; see `pilot_comparison.json`. Do not modify the earlier CSV to force agreement.
+All 90 method-condition rows were compared against the saved shared grid. Centroid/PCA/RX/combined unknown-detection AUROC, unknown precision/recall and known rejection rates agree within 1e-12. Small known-F1 differences also occur because all methods use RF class predictions. RF results differ across the saved runs: maximum absolute AUROC difference 0.011037, and unknown-recall difference 0.048387. The current audited runner matches the shared runner locally in A/30/0 and B/30/1, including the largest cross-run RF discrepancy. Its cause is not established; check source, data and environment records on both laptops before claiming cross-machine reproducibility. Use one identified result set for group tables; do not mix runs or tune scores to force agreement. See `shared_grid_comparison.json` for every difference.
 
-Centroid results use the agreed formula through a clearly labeled reference adapter. Compare against the dedicated centroid module when it becomes available. Assemble these sections with the group data/setup and result narrative in the instructor template. This is not the complete five-page group submission.
+Centroid and reconstruction scores use the shared CentroidDetector and the same fitted PCA model. Assemble these sections with the group data/setup and result narrative in the instructor template. This is not the complete five-page group submission.
 
-Only one scene and one fixed spatial partition were studied. Three seeds describe conditional training/RF variability, not independent geographic replications. Spatial correlation, validation-label cost, two selected unknown categories, and the reference adapter limit claims.
+Only one scene and one fixed spatial partition were studied. Three seeds describe conditional training/RF variability, not independent geographic replications. Spatial correlation, validation-label cost, and two selected unknown categories limit claims.
