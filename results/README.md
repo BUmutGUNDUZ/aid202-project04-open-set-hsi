@@ -24,3 +24,16 @@ Quote `withheld_classes` if it contains commas. Keep this column as a consistent
 - Missing or undefined metrics must be recorded explicitly rather than silently dropping runs.
 
 Store the full run settings and code commit identifier alongside results. Summarize mean and standard deviation over matching seeds, keeping different scenarios and spatial partitions separate.
+
+
+## Shared and audited runs
+
+`spatial_b30_buf3_seed81/` contains the teammate's saved full experiment grid.
+`spatial_b30_buf3_seed81/anomaly/` contains the audited rerun using the same
+shared scoring pipeline, plus summaries, per-class diagnostics and provenance.
+`shared_grid_comparison.json` records metric differences across all 90 rows;
+original teammate results are preserved unchanged.
+
+`spatial_b30_buf3_seed81/reference_run_10d5084/` preserves the earlier local
+run that used a temporary centroid adapter. Its method IDs are historical;
+use the current `anomaly/` outputs for report tables and figures.

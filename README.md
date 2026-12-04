@@ -4,7 +4,7 @@ AID202, Fall 2026. Team: Baki Umut Gündüz and Sude Gündüz.
 
 ## Current status
 
-The repository contains the shared environment, evaluation utilities, PCA and regularized Mahalanobis detectors, and a configurable centroid/PCA score combiner. Synthetic examples and automated checks are included. The shared scenario, budget, seed, and method settings are recorded in [the experiment protocol](configs/README.md). The shared spatial indices are awaiting upload, and the real-data experiment runner remains to be integrated. No Pavia experimental results are claimed yet.
+The repository contains the shared environment, evaluation utilities, PCA and regularized Mahalanobis detectors, and a configurable centroid/PCA score combiner. Synthetic examples and automated checks are included. The shared scenario, budget, seed, and method settings are recorded in [the experiment protocol](configs/README.md). The shared spatial indices and RF runner are available. The audited anomaly-method runner supports the fixed experiment grid; see [reproduction instructions](ANOMALY_RUNS.md). Real results are stored separately from synthetic examples.
 
 ## Goal and planned comparisons
 
@@ -47,13 +47,15 @@ The original `PaviaU.mat` and `PaviaU_gt.mat` files are included under `data/raw
 
 See [experiment decisions](configs/README.md), [result format](results/README.md), and [collaboration steps](CONTRIBUTING.md).
 
+Install test dependencies with `.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt` before running pytest.
+
 ## Evaluation utilities
 
 Run these commands from the repository root after installing the shared environment:
 
 ```powershell
 .\.venv\Scripts\python.exe -m examples.example_usage
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
 - `src/evaluation.py`: calibrates a rejection threshold on known validation pixels and computes open-set metrics on test pixels.
@@ -74,13 +76,13 @@ Label 0 is excluded. Every declared known class must occur in validation, and ev
 
 ## Unknown-detection methods
 
-`src/methods.py` provides `PCADetector`, `MahalanobisDetector`, and `WeightedScoreCombiner`. Feature detectors learn from known training samples only. The combiner accepts ready-made centroid and PCA scores, so the teammate's centroid implementation can be connected without duplicating it.
+`src/methods.py` provides `PCADetector`, `MahalanobisDetector`, and `WeightedScoreCombiner`. Feature detectors learn from known training samples only. The combiner accepts ready-made centroid and PCA scores, so the shared CentroidDetector supplies its centroid and reconstruction components.
 
-See [the method guide](METHODS.md) for method descriptions, formulas, input contracts, shared settings, and integration with evaluation.
+See [real-data experiments](ANOMALY_RUNS.md) and [the method guide](METHODS.md) for method descriptions, formulas, input contracts, shared settings, and integration with evaluation.
 
 ```powershell
 .\.venv\Scripts\python.exe -m examples.methods_example
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
 The example uses synthetic 103-feature data with the shared 100-tree RF, 95% PCA variance target, and 100 known validation samples per class. It demonstrates one 10-sample-per-class training run with seed 0. Its outputs under `data/processed/methods_demo/` are ignored by Git and must not be reported as Pavia results. Spatial splits and shared experiment decisions are not set by this example.

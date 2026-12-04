@@ -1,0 +1,62 @@
+{
+  "centroid_note": "Shared CentroidDetector and compute_method_scores pipeline.",
+  "code_commit": "aa1597de8815838aa03371321eefafc13d6de0e7",
+  "machine": "AMD64",
+  "methods": [
+    "rf_confidence",
+    "centroid_distance",
+    "pca_reconstruction",
+    "rx_mahalanobis",
+    "combined"
+  ],
+  "numpy_version": "2.0.2",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python_version": "3.9.13",
+  "raw_data": {
+    "class_counts": {
+      "0": 164624,
+      "1": 6631,
+      "2": 18649,
+      "3": 2099,
+      "4": 3064,
+      "5": 1345,
+      "6": 5029,
+      "7": 1330,
+      "8": 3682,
+      "9": 947
+    },
+    "files": {
+      "PaviaU.mat": {
+        "bytes": 34806917,
+        "sha256": "28447fa87f7a5797845e9a189c0da85e23b1d06a4ba7361e5ff44efbf834d2fb"
+      },
+      "PaviaU_gt.mat": {
+        "bytes": 11005,
+        "sha256": "23f6a426928f9b32984adffe659e29f554f9fb6c93b5a107528d308d5087a829"
+      }
+    },
+    "image_shape": [
+      610,
+      340,
+      103
+    ],
+    "source": "https://huggingface.co/datasets/danaroth/pavia/tree/main"
+  },
+  "scope": "full_grid",
+  "sklearn_version": "1.6.1",
+  "source_dirty": false,
+  "source_sha256": {
+    "configs/splits.json": "88bf8c8979e1802005afb39df204ec2d129062a70198e9d732aa766bd66adc5b",
+    "requirements-lock.txt": "472191b7c82055b894e7c6c4cc7d8904d20e075208796754471b0e917cb23c97",
+    "src/anomaly_analysis.py": "cfc82f4c8fe6db28f208689b7c8466fee20a08ea9f3cd79f586aea6388977d1d",
+    "src/anomaly_experiments.py": "ce6efdbdf7aff674eac4082fb029f719949644b4bce6cb7f0b882ee0ad64a776",
+    "src/baselines.py": "337ce53d84b5f7da202b0d754edd211c32e7c7b86d032c893a68509efcf24302",
+    "src/data.py": "40b0da61329cc0272dff367a492183d3511b55f5e1f75c7773fee2f586e2ed33",
+    "src/diagnostics.py": "7201888fb15fa1384f795e7f58b6dfa53e2c952e2cd923eaa4bddd2e95a2f8e8",
+    "src/evaluation.py": "9911f56bbbfcac39c0b75922f45947cb0738e1f0c53c39132a686ac23d592fbb",
+    "src/experiments.py": "f924a84ffa0b31fdaa9f15e2a73208667cc5a9eee604f8b5c2a28894b89683c4",
+    "src/methods.py": "9d275cef813257401dd00e6b50fb742af876955177858042f90b3c1a3d267583",
+    "src/splits.py": "9cb3f0d123bf5ebcda767a06ae3dbe35c22c4fc812c761bf355f72f79fa63d26"
+  },
+  "split_id": "spatial_b30_buf3_seed81"
+}

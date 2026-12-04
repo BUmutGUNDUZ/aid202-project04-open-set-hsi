@@ -1,0 +1,103 @@
+{
+  "class_partition_counts": {
+    "1": {
+      "excluded": 1152,
+      "test": 789,
+      "train": 3689,
+      "validation": 1001
+    },
+    "2": {
+      "excluded": 3836,
+      "test": 1970,
+      "train": 8307,
+      "validation": 4536
+    },
+    "3": {
+      "excluded": 471,
+      "test": 332,
+      "train": 862,
+      "validation": 434
+    },
+    "4": {
+      "excluded": 743,
+      "test": 450,
+      "train": 1432,
+      "validation": 439
+    },
+    "5": {
+      "excluded": 413,
+      "test": 620,
+      "train": 150,
+      "validation": 162
+    },
+    "6": {
+      "excluded": 1579,
+      "test": 901,
+      "train": 1940,
+      "validation": 609
+    },
+    "7": {
+      "excluded": 380,
+      "test": 381,
+      "train": 312,
+      "validation": 257
+    },
+    "8": {
+      "excluded": 752,
+      "test": 357,
+      "train": 2145,
+      "validation": 428
+    },
+    "9": {
+      "excluded": 227,
+      "test": 214,
+      "train": 378,
+      "validation": 128
+    }
+  },
+  "conditions_checked": 18,
+  "excluded_labeled_percent": 22.332616420422667,
+  "excluded_labeled_pixels": 9553,
+  "labeled_pixels": 42776,
+  "scenarios": {
+    "A": {
+      "known_classes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "n_test": 6014,
+      "n_test_unknown": 381,
+      "n_validation": 800,
+      "unknown_classes": [
+        7
+      ]
+    },
+    "B": {
+      "known_classes": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_test": 6014,
+      "n_test_unknown": 620,
+      "n_validation": 800,
+      "unknown_classes": [
+        5
+      ]
+    }
+  },
+  "spatial_and_sampling_checks": "passed",
+  "split_id": "spatial_b30_buf3_seed81",
+  "validation_seed": 123
+}

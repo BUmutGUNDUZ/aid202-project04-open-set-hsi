@@ -1,0 +1,118 @@
+% Working sections for the group's progress report, not a standalone submission.
+% Insert into the instructor's LaTeX template; merge references.bib with the
+% group's bibliography. Compile from the repository root or adjust input paths.
+
+\section{Related work}
+Open-set recognition distinguishes prediction among trained categories from
+rejecting unfamiliar inputs \cite{Scheirer2013}. PCA residual diagnostics
+\cite{JacksonMudholkar1979} motivate our reconstruction score, but our threshold
+is empirical rather than a theoretical control limit. RX \cite{ReedYu1990}
+provides a classical spectral anomaly reference; covariance shrinkage
+\cite{LedoitWolf2004} addresses the limited-sample setting.
+
+HSI-specific few-shot open-set work includes learned outlier calibration
+\cite{Pal2022}. Reconstruction--prototype fusion has also been studied in deep
+HSI models \cite{Tang2025}. Our contribution is therefore a controlled study
+of fixed classical scores under different withheld classes and label budgets,
+not a claim of novelty for score fusion or superiority to those deep models.
+
+\section{Methods}
+For each scenario, budget and experiment seed, all rejection methods share
+the same known training samples, known validation samples and labeled test
+pixels. A 100-tree Random Forest supplies the base class prediction.
+Each method produces a scalar score whose larger values indicate greater
+unknownness. Label 0 is excluded; withheld categories never enter training
+or validation. Preprocessing is fitted only on budgeted known training data.
+
+\subsection{PCA reconstruction}
+Let $z$ denote a 103-band pixel standardized using training means and
+standard deviations. A global PCA retains at least 95\% of training variance,
+without whitening. If $\hat z$ is its inverse-projected reconstruction, then
+\begin{equation}
+ s_{\mathrm{PCA}}(z)=\frac{1}{103}\|z-\hat z\|_2^2.
+\end{equation}
+The retained dimension is recorded for each run. This measures departure
+from the learned subspace rather than membership in a particular class;
+an unfamiliar material can still reconstruct well.
+
+\subsection{Global regularized RX}
+Using the same budgeted known samples in standardized band space, we estimate
+one mean $\mu$ and Ledoit--Wolf covariance $\hat\Sigma_{\mathrm{LW}}$.
+With $\epsilon=10^{-6}$, our numerical regularization and score are
+\begin{equation}
+ \tilde\Sigma=\hat\Sigma_{\mathrm{LW}}
+ +\epsilon\frac{\mathrm{tr}(\hat\Sigma_{\mathrm{LW}})}{103}I,
+ \qquad
+ s_{\mathrm{RX}}(z)=(z-\mu)^T\tilde\Sigma^{-1}(z-\mu).
+\end{equation}
+The implementation uses a Cholesky solve. This is a global multimodal-known-
+class approximation, not a class-conditional density model.
+
+\subsection{Centroid distance and fixed fusion}
+The shared CentroidDetector computes Euclidean distance to the nearest known-class
+centroid in the same retained PCA coordinates. These coordinates are neither
+whitened nor scaled a second time. The centroid and reconstruction scores
+share the same fitted PCA model.
+For each score component, $g(\cdot)$ is its z-score transformation fitted on
+known validation samples. The fixed fusion rule is
+\begin{equation}
+ s_{\mathrm{combined}}=0.5g(s_{\mathrm{centroid}})+0.5g(s_{\mathrm{PCA}}).
+\end{equation}
+Weights and normalization were fixed before observing these test results.
+
+\subsection{Calibration and evaluation}
+Each method rejects a pixel when its score is strictly greater than its
+known-validation-calibrated threshold. The empirical rule allows at most 5\%
+rejection of the 800 known validation pixels; ties may reduce that rate.
+We report AUROC with unknown as positive, known-class macro-F1 including
+rejected known pixels as errors, unknown precision/recall and known test
+false-rejection rate. The validation target is not a test-rate guarantee.
+The label budgets are 80/240/800 training pixels plus a separately reported
+800 validation labels, rather than 80/240/800 total labels.
+
+\section{Preliminary findings and discussion}
+\input{reports/generated_results_table.tex}
+
+The identity of the withheld category dominates these initial results.
+For Bitumen, PCA and RX often assign lower scores to unknown pixels than
+to known pixels, producing AUROC below 0.5 and almost no unknown recall at
+the fixed operating point. We retain the prespecified score direction and
+report this failure; we do not invert scores after observing test labels.
+This behavior is consistent with an unfamiliar category lying within the
+spectral variation of known materials, but does not establish a causal
+explanation for all errors.
+
+Painted metal sheets are much easier to rank in this split: PCA and RX
+achieve near-unit AUROC, with high unknown recall. RF confidence is weaker
+and exhibits larger test false-rejection rates. Equal-weight fusion does
+not consistently improve on PCA alone; the benefit of combining complementary
+signals is not supported uniformly by these two scenarios. More training
+labels do not monotonically improve every rejection method.
+
+Known-class F1 and unknown detection must be interpreted separately. A high
+unknown AUROC is not evidence of accurate known-class classification, and a
+5\% validation rejection target does not prevent spatial shifts in test
+false rejection. Macro-F1 can also increase slightly after rejection by
+changing class precision, even while every rejected known pixel remains an
+error; no accepted-only filtering is used.
+
+All error bars reflect training/RF seed variation conditional on one fixed
+spatial partition. Pixels are spatially correlated, so sample counts do not
+constitute independent geographic replications. The two unknown categories
+were predefined; they do not represent all possible unknown materials.
+Results cannot establish transfer to other scenes, acquisition dates or
+sensors. The label cost of validation is substantial at the smallest budget.
+
+All 90 method-condition rows were compared with the saved shared grid.
+For centroid/PCA/RX/combined, unknown-detection AUROC, unknown precision/recall
+and known rejection rates agree within $10^{-12}$. RF differs between saved
+runs: maximum absolute AUROC difference is 0.01104 and unknown-recall
+difference is 0.04839. Small known-F1 differences also affect other methods
+because they use the same RF class predictions. Local reruns of the shared
+pipeline match the audited runner in A/30/0 and B/30/1, including the largest
+cross-run RF discrepancy. Its cause is not yet established; source, data and
+environment records on both laptops require comparison before claiming
+cross-machine reproducibility. Original shared results are preserved and
+differences are recorded; settings were not tuned to force agreement.
+Use one identified result set when assembling the group report. These
+working sections still need the group's data/setup and full narrative.

@@ -1,0 +1,1463 @@
+{
+  "conditions_compared": 90,
+  "current_code_commits": [
+    "aa1597de8815838aa03371321eefafc13d6de0e7"
+  ],
+  "reference_code_commits": [
+    "9212d1a08661d6f35094afd907cd9ecdfe973316"
+  ],
+  "absolute_tolerance": 1e-12,
+  "all_metrics_match_at_tolerance": false,
+  "max_absolute_difference": {
+    "threshold": 0.010000000000000009,
+    "auroc": 0.011037054313633998,
+    "known_macro_f1": 0.001189850235615575,
+    "unknown_precision": 0.031062725493793186,
+    "unknown_recall": 0.04838709677419356,
+    "known_false_rejection_rate": 0.00887626486774365,
+    "actual_val_false_rejection_rate": 0.0062500000000000056
+  },
+  "note": "Differences are current minus saved shared results. Neither scores nor settings were tuned to force agreement.",
+  "comparisons": [
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_A_100_0.csv",
+      "method": "rf_confidence",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 0,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": -0.0001668085471209224,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.007297003570874067,
+        "unknown_recall": 0.005249343832020997,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_A_100_1.csv",
+      "method": "rf_confidence",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 1,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_A_100_2.csv",
+      "method": "rf_confidence",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 2,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 7.781292561226394e-05,
+        "known_macro_f1": -0.00018991843039561918,
+        "unknown_precision": 0.0029180695847362548,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": -0.001065151784129234,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_A_10_0.csv",
+      "method": "rf_confidence",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 0,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_A_10_1.csv",
+      "method": "rf_confidence",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 1,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_A_10_2.csv",
+      "method": "rf_confidence",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 2,
+      "differences": {
+        "threshold": 0.010000000000000009,
+        "auroc": 0.001232426276912335,
+        "known_macro_f1": 0.001189850235615575,
+        "unknown_precision": -0.007432181345224826,
+        "unknown_recall": -0.010498687664041995,
+        "known_false_rejection_rate": -0.00887626486774365,
+        "actual_val_false_rejection_rate": -0.0062500000000000056
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_A_30_0.csv",
+      "method": "rf_confidence",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 0,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0002751409136168004,
+        "known_macro_f1": 0.00019010435006061588,
+        "unknown_precision": 7.270083605961323e-06,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": -0.00017752529735487466,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_A_30_1.csv",
+      "method": "rf_confidence",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 1,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_A_30_2.csv",
+      "method": "rf_confidence",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 2,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": -0.00032872466478695017,
+        "known_macro_f1": -0.00016182669516973114,
+        "unknown_precision": -0.000498628770880076,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0007101011894194847,
+        "actual_val_false_rejection_rate": 0.0012500000000000011
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_B_100_0.csv",
+      "method": "rf_confidence",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 0,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_B_100_1.csv",
+      "method": "rf_confidence",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 1,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.002827364933558174,
+        "known_macro_f1": 2.7913668352530507e-05,
+        "unknown_precision": 0.0010604482558060901,
+        "unknown_recall": -0.0032258064516129115,
+        "known_false_rejection_rate": -0.000741564701520217,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_B_100_2.csv",
+      "method": "rf_confidence",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 2,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": -0.0010604674249763413,
+        "known_macro_f1": 2.9929932452876784e-05,
+        "unknown_precision": -0.0006701264674762175,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.00018539117538005773,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_B_10_0.csv",
+      "method": "rf_confidence",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 0,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_B_10_1.csv",
+      "method": "rf_confidence",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 1,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_B_10_2.csv",
+      "method": "rf_confidence",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 2,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_B_30_0.csv",
+      "method": "rf_confidence",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 0,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_B_30_1.csv",
+      "method": "rf_confidence",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 1,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": -0.011037054313633998,
+        "known_macro_f1": -0.0010454632714070877,
+        "unknown_precision": -0.031062725493793186,
+        "unknown_recall": -0.04838709677419356,
+        "known_false_rejection_rate": 0.0009269558769002539,
+        "actual_val_false_rejection_rate": 0.0012500000000000011
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rf_confidence_B_30_2.csv",
+      "method": "rf_confidence",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 2,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_A_100_0.csv",
+      "method": "centroid_distance",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 0,
+      "differences": {
+        "threshold": -1.7763568394002505e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_A_100_1.csv",
+      "method": "centroid_distance",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 1,
+      "differences": {
+        "threshold": 8.881784197001252e-16,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_A_100_2.csv",
+      "method": "centroid_distance",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 2,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": -0.0004272268712339766,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_A_10_0.csv",
+      "method": "centroid_distance",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 0,
+      "differences": {
+        "threshold": 8.881784197001252e-16,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_A_10_1.csv",
+      "method": "centroid_distance",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 1,
+      "differences": {
+        "threshold": 3.552713678800501e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_A_10_2.csv",
+      "method": "centroid_distance",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 2,
+      "differences": {
+        "threshold": 1.1546319456101628e-14,
+        "auroc": 0.0,
+        "known_macro_f1": -4.344218311569392e-05,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_A_30_0.csv",
+      "method": "centroid_distance",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 0,
+      "differences": {
+        "threshold": 4.440892098500626e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0008922832027082883,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_A_30_1.csv",
+      "method": "centroid_distance",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 1,
+      "differences": {
+        "threshold": -1.9539925233402755e-14,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_A_30_2.csv",
+      "method": "centroid_distance",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 2,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": -0.0003896399101545045,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_B_100_0.csv",
+      "method": "centroid_distance",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 0,
+      "differences": {
+        "threshold": 4.440892098500626e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_B_100_1.csv",
+      "method": "centroid_distance",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 1,
+      "differences": {
+        "threshold": -6.217248937900877e-15,
+        "auroc": 0.0,
+        "known_macro_f1": -0.00022333544013031226,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_B_100_2.csv",
+      "method": "centroid_distance",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 2,
+      "differences": {
+        "threshold": -3.552713678800501e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_B_10_0.csv",
+      "method": "centroid_distance",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 0,
+      "differences": {
+        "threshold": -7.105427357601002e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_B_10_1.csv",
+      "method": "centroid_distance",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 1,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_B_10_2.csv",
+      "method": "centroid_distance",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 2,
+      "differences": {
+        "threshold": -3.552713678800501e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_B_30_0.csv",
+      "method": "centroid_distance",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 0,
+      "differences": {
+        "threshold": 2.6645352591003757e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_B_30_1.csv",
+      "method": "centroid_distance",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 1,
+      "differences": {
+        "threshold": 2.6645352591003757e-15,
+        "auroc": 0.0,
+        "known_macro_f1": -0.0008251717189046159,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/centroid_distance_B_30_2.csv",
+      "method": "centroid_distance",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 2,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_A_100_0.csv",
+      "method": "pca_reconstruction",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 0,
+      "differences": {
+        "threshold": 3.469446951953614e-18,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_A_100_1.csv",
+      "method": "pca_reconstruction",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 1,
+      "differences": {
+        "threshold": -1.734723475976807e-18,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_A_100_2.csv",
+      "method": "pca_reconstruction",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 2,
+      "differences": {
+        "threshold": 1.0408340855860843e-17,
+        "auroc": 0.0,
+        "known_macro_f1": -0.00044281075613794574,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_A_10_0.csv",
+      "method": "pca_reconstruction",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 0,
+      "differences": {
+        "threshold": 2.6020852139652106e-17,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_A_10_1.csv",
+      "method": "pca_reconstruction",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 1,
+      "differences": {
+        "threshold": 6.071532165918825e-17,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_A_10_2.csv",
+      "method": "pca_reconstruction",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 2,
+      "differences": {
+        "threshold": -1.3877787807814457e-17,
+        "auroc": 0.0,
+        "known_macro_f1": 9.991106544871009e-06,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_A_30_0.csv",
+      "method": "pca_reconstruction",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 0,
+      "differences": {
+        "threshold": 6.938893903907228e-18,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0008355824981001181,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_A_30_1.csv",
+      "method": "pca_reconstruction",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 1,
+      "differences": {
+        "threshold": -2.42861286636753e-17,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_A_30_2.csv",
+      "method": "pca_reconstruction",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 2,
+      "differences": {
+        "threshold": 0.0,
+        "auroc": 0.0,
+        "known_macro_f1": -0.0002526532885676058,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_B_100_0.csv",
+      "method": "pca_reconstruction",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 0,
+      "differences": {
+        "threshold": 2.7755575615628914e-17,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_B_100_1.csv",
+      "method": "pca_reconstruction",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 1,
+      "differences": {
+        "threshold": 2.7755575615628914e-17,
+        "auroc": 0.0,
+        "known_macro_f1": -0.00020243283933918388,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_B_100_2.csv",
+      "method": "pca_reconstruction",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 2,
+      "differences": {
+        "threshold": 1.3877787807814457e-17,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_B_10_0.csv",
+      "method": "pca_reconstruction",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 0,
+      "differences": {
+        "threshold": 2.636779683484747e-16,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_B_10_1.csv",
+      "method": "pca_reconstruction",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 1,
+      "differences": {
+        "threshold": -5.551115123125783e-17,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_B_10_2.csv",
+      "method": "pca_reconstruction",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 2,
+      "differences": {
+        "threshold": 2.3592239273284576e-16,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_B_30_0.csv",
+      "method": "pca_reconstruction",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 0,
+      "differences": {
+        "threshold": 1.249000902703301e-16,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_B_30_1.csv",
+      "method": "pca_reconstruction",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 1,
+      "differences": {
+        "threshold": 1.1102230246251565e-16,
+        "auroc": 0.0,
+        "known_macro_f1": -0.0008090426463774891,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/pca_reconstruction_B_30_2.csv",
+      "method": "pca_reconstruction",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 2,
+      "differences": {
+        "threshold": -1.1102230246251565e-16,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_A_100_0.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 0,
+      "differences": {
+        "threshold": 1.6200374375330284e-12,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_A_100_1.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 1,
+      "differences": {
+        "threshold": -8.668621376273222e-13,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_A_100_2.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 2,
+      "differences": {
+        "threshold": -1.1581846592889633e-12,
+        "auroc": 0.0,
+        "known_macro_f1": -0.00042739170076433464,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_A_10_0.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 0,
+      "differences": {
+        "threshold": 3.552713678800501e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_A_10_1.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 1,
+      "differences": {
+        "threshold": -5.329070518200751e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_A_10_2.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 2,
+      "differences": {
+        "threshold": -3.552713678800501e-15,
+        "auroc": 0.0,
+        "known_macro_f1": -4.253508979279452e-05,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_A_30_0.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 0,
+      "differences": {
+        "threshold": -1.0658141036401503e-14,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0008901890902466292,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_A_30_1.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 1,
+      "differences": {
+        "threshold": -3.552713678800501e-14,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_A_30_2.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 2,
+      "differences": {
+        "threshold": -4.618527782440651e-14,
+        "auroc": 0.0,
+        "known_macro_f1": -0.0003850313515217918,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_B_100_0.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 0,
+      "differences": {
+        "threshold": -2.3945290195115376e-12,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_B_100_1.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 1,
+      "differences": {
+        "threshold": 2.8776980798284058e-12,
+        "auroc": 0.0,
+        "known_macro_f1": -0.00020373288797836953,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_B_100_2.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 2,
+      "differences": {
+        "threshold": 4.121147867408581e-12,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_B_10_0.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 0,
+      "differences": {
+        "threshold": -3.552713678800501e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_B_10_1.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 1,
+      "differences": {
+        "threshold": -6.394884621840902e-14,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_B_10_2.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 2,
+      "differences": {
+        "threshold": -4.263256414560601e-14,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_B_30_0.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 0,
+      "differences": {
+        "threshold": 4.547473508864641e-13,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_B_30_1.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 1,
+      "differences": {
+        "threshold": 1.2789769243681803e-13,
+        "auroc": 0.0,
+        "known_macro_f1": -0.0008508731864541597,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/rx_mahalanobis_B_30_2.csv",
+      "method": "rx_mahalanobis",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 2,
+      "differences": {
+        "threshold": 3.268496584496461e-13,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_A_100_0.csv",
+      "method": "combined",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 0,
+      "differences": {
+        "threshold": 2.4424906541753444e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_A_100_1.csv",
+      "method": "combined",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 1,
+      "differences": {
+        "threshold": -1.3322676295501878e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_A_100_2.csv",
+      "method": "combined",
+      "scenario": "A",
+      "budget": 100,
+      "seed": 2,
+      "differences": {
+        "threshold": 3.552713678800501e-15,
+        "auroc": 0.0,
+        "known_macro_f1": -0.00043110822064318377,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_A_10_0.csv",
+      "method": "combined",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 0,
+      "differences": {
+        "threshold": -6.661338147750939e-16,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_A_10_1.csv",
+      "method": "combined",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 1,
+      "differences": {
+        "threshold": 2.220446049250313e-16,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_A_10_2.csv",
+      "method": "combined",
+      "scenario": "A",
+      "budget": 10,
+      "seed": 2,
+      "differences": {
+        "threshold": 1.1102230246251565e-15,
+        "auroc": 0.0,
+        "known_macro_f1": -5.2444851516009194e-05,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_A_30_0.csv",
+      "method": "combined",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 0,
+      "differences": {
+        "threshold": -2.220446049250313e-16,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0008152387701164665,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_A_30_1.csv",
+      "method": "combined",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 1,
+      "differences": {
+        "threshold": -1.3322676295501878e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_A_30_2.csv",
+      "method": "combined",
+      "scenario": "A",
+      "budget": 30,
+      "seed": 2,
+      "differences": {
+        "threshold": 2.886579864025407e-15,
+        "auroc": 0.0,
+        "known_macro_f1": -0.0003889834333841158,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_B_100_0.csv",
+      "method": "combined",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 0,
+      "differences": {
+        "threshold": 2.220446049250313e-16,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_B_100_1.csv",
+      "method": "combined",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 1,
+      "differences": {
+        "threshold": 4.440892098500626e-16,
+        "auroc": 0.0,
+        "known_macro_f1": -0.00020974182967758992,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_B_100_2.csv",
+      "method": "combined",
+      "scenario": "B",
+      "budget": 100,
+      "seed": 2,
+      "differences": {
+        "threshold": -1.1102230246251565e-16,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_B_10_0.csv",
+      "method": "combined",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 0,
+      "differences": {
+        "threshold": -5.10702591327572e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_B_10_1.csv",
+      "method": "combined",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 1,
+      "differences": {
+        "threshold": -3.3306690738754696e-16,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_B_10_2.csv",
+      "method": "combined",
+      "scenario": "B",
+      "budget": 10,
+      "seed": 2,
+      "differences": {
+        "threshold": -2.55351295663786e-15,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_B_30_0.csv",
+      "method": "combined",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 0,
+      "differences": {
+        "threshold": -8.881784197001252e-16,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_B_30_1.csv",
+      "method": "combined",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 1,
+      "differences": {
+        "threshold": -2.55351295663786e-15,
+        "auroc": 0.0,
+        "known_macro_f1": -0.0008449252081408343,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    },
+    {
+      "file": "results/spatial_b30_buf3_seed81/combined_B_30_2.csv",
+      "method": "combined",
+      "scenario": "B",
+      "budget": 30,
+      "seed": 2,
+      "differences": {
+        "threshold": -4.440892098500626e-16,
+        "auroc": 0.0,
+        "known_macro_f1": 0.0,
+        "unknown_precision": 0.0,
+        "unknown_recall": 0.0,
+        "known_false_rejection_rate": 0.0,
+        "actual_val_false_rejection_rate": 0.0
+      }
+    }
+  ]
+}
