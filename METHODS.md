@@ -122,8 +122,8 @@ run. The API retains configurable weights and a `none` normalization option
 for controlled checks; the main comparison uses z-score and equal weights.
 
 The synthetic example contains a small centroid adapter to demonstrate this
-interface. Real experiments currently use an explicitly labeled reference adapter for
-the same formula; verify equivalence when the dedicated centroid module arrives.
+interface. Real experiments now use the shared CentroidDetector through the common
+compute_method_scores pipeline. Centroid and residual scores reuse one fitted PCA.
 
 ## 4. Evaluation and input rules
 

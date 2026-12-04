@@ -11,8 +11,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 SPLIT_ID = 'spatial_b30_buf3_seed81'
 RESULTS = ROOT / 'results' / SPLIT_ID / 'anomaly'
-METHODS = ['rf_confidence', 'centroid_reference', 'pca', 'rx', 'combined']
-NAMES = ['RF confidence', 'Centroid reference', 'PCA residual', 'Global RX', 'Combined']
+METHODS = ['rf_confidence', 'centroid_distance', 'pca_reconstruction', 'rx_mahalanobis', 'combined']
+NAMES = ['RF confidence', 'Centroid distance', 'PCA residual', 'Global RX', 'Combined']
 
 
 def main():
@@ -21,7 +21,7 @@ def main():
     audit = json.loads((RESULTS / 'split_audit.json').read_text())
     assert len(summary) == 30 and set(summary.n_seeds) == {3}
     lines = [r'\begin{table*}[t]', r'\centering', r'\small',
-             r'\caption{Fixed spatial split, 30 training labels per known class. AUROC is mean $\pm$ sample SD over three seeds; other metrics are means. Values are rounded. Centroid uses the reference adapter.}',
+             r'\caption{Fixed spatial split, 30 training labels per known class. AUROC is mean $\pm$ sample SD over three seeds; other metrics are means. Values are rounded. All methods use the shared baseline implementation.}',
              r'\label{tab:preliminary}', r'\begin{tabular}{llrrrrr}', r'\hline',
              r'Scenario & Method & AUROC & Known F1 & Unknown P & Unknown R & Known FRR \\', r'\hline']
     markdown = ['# Preliminary real-data findings', '',
@@ -76,15 +76,14 @@ def main():
         'shared RF implementation locally. The cause of the cross-run difference '
         'is not established. Compare the two laptops before finalizing results; '
         'see `pilot_comparison.json`. Do not modify the earlier CSV to force agreement.', '',
-        'Centroid results use the agreed formula through a clearly labeled '
-        'reference adapter. Compare against the dedicated centroid module when '
-        'it becomes available. Assemble these sections with the group data/setup '
+        'Centroid and reconstruction scores use the shared CentroidDetector and '
+        'the same fitted PCA model. Assemble these sections with the group data/setup '
         'and result narrative in the instructor template. This is not the complete '
         'five-page group submission.', '',
         'Only one scene and one fixed spatial partition were studied. Three '
         'seeds describe conditional training/RF variability, not independent '
         'geographic replications. Spatial correlation, validation-label cost, '
-        'two selected unknown categories, and the reference adapter limit claims.', '']
+        'and two selected unknown categories limit claims.', '']
     (ROOT / 'reports' / 'preliminary_findings.md').write_text('\n'.join(markdown), encoding='utf-8')
     print('Report table and findings updated from summary.csv.')
 

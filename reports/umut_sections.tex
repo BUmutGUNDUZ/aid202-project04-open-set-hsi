@@ -48,11 +48,11 @@ With $\epsilon=10^{-6}$, our numerical regularization and score are
 The implementation uses a Cholesky solve. This is a global multimodal-known-
 class approximation, not a class-conditional density model.
 
-\subsection{Centroid reference and fixed fusion}
-A reference adapter computes Euclidean distance to the nearest known-class
+\subsection{Centroid distance and fixed fusion}
+The shared CentroidDetector computes Euclidean distance to the nearest known-class
 centroid in the same retained PCA coordinates. These coordinates are neither
-whitened nor scaled a second time. The adapter is explicitly labeled until
-the dedicated shared centroid module is integrated and equivalence verified.
+whitened nor scaled a second time. The centroid and reconstruction scores
+share the same fitted PCA model.
 For each score component, $g(\cdot)$ is its z-score transformation fitted on
 known validation samples. The fixed fusion rule is
 \begin{equation}
@@ -108,5 +108,5 @@ The stored earlier RF pilot differs slightly from the current environment
 the new runner matches the shared RF implementation locally, and the
 discrepancy is recorded separately rather than tuned away. Before final
 submission, compare the two laptops' source/data/environment records,
-integrate the dedicated centroid module, and assemble these working sections
+confirm cross-laptop agreement, and assemble these working sections
 with the group's data/setup and complete results narrative.

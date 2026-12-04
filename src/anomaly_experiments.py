@@ -2,8 +2,8 @@
 
 Run: python -m src.anomaly_experiments --all
 No hyperparameter, class scenario, split, or threshold is selected on test data.
-Centroid reference scores implement the agreed formula until the dedicated
-shared centroid module is integrated; they are explicitly labeled in outputs.
+Scores are produced by the shared baseline pipeline, including its fitted
+CentroidDetector and the same PCA model for both centroid and residual scores.
 """
 
 import argparse
@@ -17,19 +17,17 @@ from pathlib import Path
 import numpy as np
 import sklearn
 from scipy.ndimage import binary_dilation
-from scipy.spatial.distance import cdist
 from sklearn.metrics import accuracy_score
 
-from .baselines import train_random_forest, rf_confidence_scores
+from .baselines import train_random_forest
 from .data import load_dataset, get_labeled_pixels
-from .experiments import evaluate_rejection
-from .methods import PCADetector, MahalanobisDetector, WeightedScoreCombiner
+from .experiments import evaluate_rejection, compute_method_scores, METHODS as SHARED_METHODS
 from .splits import (load_experiment_splits, create_spatial_blocks,
                      create_partition_map, apply_spatial_buffer,
                      sample_nested_training_indices, sample_validation_indices)
 
 ROOT = Path(__file__).resolve().parents[1]
-METHODS = ['rf_confidence', 'centroid_reference', 'pca', 'rx', 'combined']
+METHODS = list(SHARED_METHODS)
 
 
 def require(condition, message):
@@ -140,27 +138,6 @@ def audit_split(config, splits, y, coordinates, image_shape):
             'validation_seed': sampling['validation_seed'], 'scenarios': scenarios}, buffered
 
 
-class PcaCentroidReference:
-    """Reference adapter for the agreed nearest-centroid formula.
-
-    Reuses the already fitted PCA/scaler from the same budgeted known training
-    pixels. Coordinates are not whitened or standardized a second time.
-    This adapter does not replace or modify the teammate's baseline module.
-    """
-
-    def __init__(self, pca, X_train, y_train):
-        self.pca = pca
-        self.classes = np.unique(y_train)
-        Z = self.transform(X_train)
-        self.centroids = np.array([Z[y_train == c].mean(axis=0) for c in self.classes])
-
-    def transform(self, X):
-        return self.pca.pca_.transform(self.pca.scaler_.transform(X))
-
-    def score(self, X):
-        return cdist(self.transform(X), self.centroids).min(axis=1)
-
-
 def run_condition(X, y, coordinates, config, splits, scenario, budget, seed, output, cache, source):
     split = splits[scenario]
     train, val, test = (split['training_indices'][seed][budget],
@@ -170,25 +147,14 @@ def run_condition(X, y, coordinates, config, splits, scenario, budget, seed, out
             'unknown_classes': split['unknown_classes']}
     rf = train_random_forest(data['X_train'], data['y_train'], seed=seed)
     predictions = rf.predict(data['X_test'])
-    pca = PCADetector(0.95, standardize=True).fit(data['X_train'], data['y_train'])
-    rx = MahalanobisDetector(mode='global', standardize=True, ridge=1e-6).fit(data['X_train'], data['y_train'])
-    centroid = PcaCentroidReference(pca, data['X_train'], data['y_train'])
-    scores = {
-        'rf_confidence': (rf_confidence_scores(rf, data['X_val']), rf_confidence_scores(rf, data['X_test'])),
-        'centroid_reference': (centroid.score(data['X_val']), centroid.score(data['X_test'])),
-        'pca': (pca.score(data['X_val']), pca.score(data['X_test'])),
-        'rx': (rx.score(data['X_val']), rx.score(data['X_test'])),
-    }
-    combiner = WeightedScoreCombiner(0.5, 'zscore').fit(scores['centroid_reference'][0], scores['pca'][0])
-    scores['combined'] = (combiner.score(scores['centroid_reference'][0], scores['pca'][0]),
-                          combiner.score(scores['centroid_reference'][1], scores['pca'][1]))
-    require(not np.any(combiner.constant_components_), 'Constant validation score component')
-    settings = {'rf': rf.get_params(), 'pca_variance_target': 0.95, 'pca_whiten': False,
-                'standardize_bands': True, 'rx_mode': 'global', 'rx_ridge': 1e-6,
-                'centroid_implementation': 'reference_adapter_shared_pca',
-                'centroid_weight': 0.5, 'normalization': 'known_validation_zscore',
-                'score_means': combiner.scaler_.mean_.tolist(),
-                'score_scales': combiner.scaler_.scale_.tolist()}
+    computed = compute_method_scores(data, rf, METHODS)
+    require(not any(json.loads(computed['combined']['settings']['constant_components'])),
+            'Constant validation score component')
+    scores = {method: (entry['val'], entry['test']) for method, entry in computed.items()}
+    pca_n_components = computed['pca_reconstruction']['settings']['pca_n_components']
+    settings = {'rf': rf.get_params(),
+                'methods': {method: entry['settings'] for method, entry in computed.items()},
+                'centroid_implementation': 'src.baselines.CentroidDetector'}
     known = np.isin(y[test], split['known_classes'])
     rows = []
     cached = {'train_indices': train, 'validation_indices': val, 'test_indices': test,
@@ -200,13 +166,9 @@ def run_condition(X, y, coordinates, config, splits, scenario, budget, seed, out
                'withheld_classes': json.dumps(split['unknown_classes']), 'budget': budget, 'seed': seed,
                'known_classes': json.dumps(split['known_classes']), 'n_train': len(train),
                'n_val': len(val), 'n_test': len(test), 'n_features': X.shape[1],
-               'pca_n_components': pca.n_components_, 'closed_set_accuracy': float(accuracy_score(y[test][known], predictions[known])),
+               'pca_n_components': pca_n_components, 'closed_set_accuracy': float(accuracy_score(y[test][known], predictions[known])),
                'model_settings': json.dumps(settings, sort_keys=True),
-               'score_definition': {'rf_confidence': '1 - max_predict_proba',
-                   'centroid_reference': 'nearest centroid Euclidean distance in retained standardized PCA space',
-                   'pca': 'mean squared standardized-band reconstruction error',
-                   'rx': 'global regularized squared Mahalanobis distance',
-                   'combined': '0.5*z(centroid_reference) + 0.5*z(pca), known validation reference'}[method],
+               'score_definition': computed[method]['settings']['score_definition'],
                'code_commit': source['code_commit'], 'source_dirty': source['source_dirty'],
                'split_sha256': source['source_sha256']['configs/splits.json'],
                'python_version': source['python_version'], 'sklearn_version': source['sklearn_version'],
@@ -245,7 +207,7 @@ def main():
     write_json(output / 'run_manifest.json', {**source, 'split_id': config['split_id'],
                'raw_data': raw_manifest, 'methods': METHODS,
                'scope': 'full_grid' if args.all else 'single_condition',
-               'centroid_note': 'Reference adapter; dedicated centroid module not yet integrated.'})
+               'centroid_note': 'Shared CentroidDetector and compute_method_scores pipeline.'})
     conditions = [(s, b, seed) for s in splits for b in config['sampling']['training_budgets']
                   for seed in config['sampling']['experiment_seeds']] if args.all else [(args.scenario, args.budget, args.seed)]
     print(f"Split audit passed for {audit['conditions_checked']} conditions.", flush=True)

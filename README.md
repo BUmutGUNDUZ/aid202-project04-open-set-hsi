@@ -76,7 +76,7 @@ Label 0 is excluded. Every declared known class must occur in validation, and ev
 
 ## Unknown-detection methods
 
-`src/methods.py` provides `PCADetector`, `MahalanobisDetector`, and `WeightedScoreCombiner`. Feature detectors learn from known training samples only. The combiner accepts ready-made centroid and PCA scores, so the teammate's centroid implementation can be connected without duplicating it.
+`src/methods.py` provides `PCADetector`, `MahalanobisDetector`, and `WeightedScoreCombiner`. Feature detectors learn from known training samples only. The combiner accepts ready-made centroid and PCA scores, so the shared CentroidDetector supplies its centroid and reconstruction components.
 
 See [real-data experiments](ANOMALY_RUNS.md) and [the method guide](METHODS.md) for method descriptions, formulas, input contracts, shared settings, and integration with evaluation.
 

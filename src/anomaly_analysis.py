@@ -22,8 +22,8 @@ from sklearn.metrics import roc_curve
 from .anomaly_experiments import ROOT, METHODS, require
 from .splits import load_experiment_splits
 
-NAMES = {'rf_confidence': 'RF confidence', 'centroid_reference': 'Centroid (reference)',
-         'pca': 'PCA residual', 'rx': 'Global RX', 'combined': 'Combined'}
+NAMES = {'rf_confidence': 'RF confidence', 'centroid_distance': 'Centroid distance',
+         'pca_reconstruction': 'PCA residual', 'rx_mahalanobis': 'Global RX', 'combined': 'Combined'}
 COLORS = ['#777777', '#D55E00', '#0072B2', '#009E73', '#CC79A7']
 METRICS = ['auroc', 'known_macro_f1', 'unknown_precision', 'unknown_recall',
            'known_false_rejection_rate', 'actual_val_false_rejection_rate',
@@ -154,6 +154,43 @@ def per_class_results(frame, config, cache_directory):
     return pd.DataFrame(rows)
 
 
+
+def compare_shared_grid(frame, directory):
+    """Compare saved teammate results without changing either run or settings."""
+    metrics = ['threshold', 'auroc', 'known_macro_f1', 'unknown_precision',
+               'unknown_recall', 'known_false_rejection_rate',
+               'actual_val_false_rejection_rate']
+    comparisons = []
+    reference_commits = set()
+    for row in frame.to_dict('records'):
+        name = f"{row['method']}_{row['scenario']}_{row['budget']}_{row['seed']}.csv"
+        path = directory.parent / name
+        require(path.is_file(), 'Missing shared grid result: ' + name)
+        reference = read_metrics(path)
+        require(len(reference) == 1, 'Expected one shared result: ' + name)
+        reference = reference.iloc[0]
+        for key in ['method', 'scenario', 'budget', 'seed', 'split_id']:
+            require(reference[key] == row[key], 'Shared result identity mismatch: ' + name)
+        reference_commits.add(str(reference['code_commit']))
+        comparisons.append({'file': path.relative_to(ROOT).as_posix(),
+            'method': row['method'], 'scenario': row['scenario'],
+            'budget': int(row['budget']), 'seed': int(row['seed']),
+            'differences': {metric: float(row[metric] - reference[metric]) for metric in metrics}})
+    result = {'conditions_compared': len(comparisons),
+              'current_code_commits': sorted(frame.code_commit.unique().tolist()),
+              'reference_code_commits': sorted(reference_commits),
+              'absolute_tolerance': 1e-12,
+              'all_metrics_match_at_tolerance': all(
+                  abs(value) <= 1e-12 for item in comparisons for value in item['differences'].values()),
+              'max_absolute_difference': {metric: max(abs(item['differences'][metric])
+                                                      for item in comparisons) for metric in metrics},
+              'note': 'Differences are current minus saved shared results. Neither scores nor settings were tuned to force agreement.',
+              'comparisons': comparisons}
+    (directory / 'shared_grid_comparison.json').write_text(
+        json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    print('Shared grid comparison:', result['max_absolute_difference'])
+
+
 def main():
     config, splits = load_experiment_splits()
     directory = ROOT / 'results' / config['split_id'] / 'anomaly'
@@ -190,6 +227,7 @@ def main():
                       'differences': {metric: float(current[metric] - pilot[metric])
                                       for metric in ['auroc', 'known_macro_f1', 'unknown_recall', 'known_false_rejection_rate']}}
         (directory / 'pilot_comparison.json').write_text(json.dumps(comparison, indent=2) + '\n')
+    compare_shared_grid(frame, directory)
     budget_figures(summary, figure_directory)
     representative_figures(config, cache_directory, figure_directory)
     print(summary[['scenario', 'budget', 'method', 'auroc_mean', 'unknown_recall_mean',

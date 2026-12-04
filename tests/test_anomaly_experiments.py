@@ -8,8 +8,8 @@ import pytest
 
 from src.data import load_dataset, get_labeled_pixels
 from src.splits import load_experiment_splits
-from src.methods import PCADetector
-from src.anomaly_experiments import audit_split, PcaCentroidReference, run_condition, provenance
+from src.baselines import CentroidDetector
+from src.anomaly_experiments import audit_split, run_condition, provenance
 
 
 @pytest.fixture(scope='module')
@@ -39,13 +39,12 @@ def test_corrupt_training_indices_fail_audit(real_data):
         audit_split(config, corrupted, y, coordinates, shape)
 
 
-def test_reference_centroid_ignores_discarded_direction():
+def test_shared_centroid_ignores_discarded_direction():
     X = np.array([[-2., 0.], [-1., 0.], [1., 0.], [2., 0.]])
     y = np.array([1, 1, 2, 2])
-    pca = PCADetector(1, standardize=False).fit(X, y)
-    reference = PcaCentroidReference(pca, X, y)
+    reference = CentroidDetector(1, standardize=False).fit(X, y)
     np.testing.assert_allclose(reference.score([[0, 0], [0, 100]]), [1.5, 1.5])
-    np.testing.assert_allclose(pca.score([[0, 0], [0, 100]]), [0, 5000])
+    np.testing.assert_allclose(reference.reconstruction_scores([[0, 0], [0, 100]]), [0, 5000])
 
 
 def test_real_condition_writes_aligned_reproducible_results(real_data, tmp_path):
@@ -59,11 +58,13 @@ def test_real_condition_writes_aligned_reproducible_results(real_data, tmp_path)
     assert all(r['actual_val_false_rejection_rate'] <= 0.05 for r in rows)
     assert all(r['n_test_unknown'] == 381 for r in rows)
     # Match the teammate's current runner on this environment and the same split.
-    from src.experiments import run_rf_experiment
-    baseline, _ = run_rf_experiment('A', 30, 0)
-    rf = next(r for r in rows if r['method'] == 'rf_confidence')
-    for metric in ['auroc', 'threshold', 'known_macro_f1', 'unknown_recall']:
-        assert rf[metric] == pytest.approx(baseline[metric], abs=1e-12)
+    from src.experiments import run_experiments
+    baselines, _ = run_experiments('A', 30, 0)
+    assert {r['method'] for r in rows} == {r['method'] for r in baselines}
+    for row in rows:
+        baseline = next(r for r in baselines if r['method'] == row['method'])
+        for metric in ['auroc', 'threshold', 'known_macro_f1', 'unknown_recall']:
+            assert row[metric] == pytest.approx(baseline[metric], abs=1e-12)
     with np.load(tmp_path / 'cache' / 'A_30_0.npz', allow_pickle=False) as cache:
         np.testing.assert_array_equal(cache['test_indices'], splits['A']['test_indices'])
         for r in rows:
