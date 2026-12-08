@@ -2,11 +2,11 @@
 
 AID202, Fall 2026. Team: Baki Umut Gündüz and Sude Gündüz.
 
-## Current status
+## Final submission and reproduction
 
-The repository contains the shared environment, evaluation utilities, PCA and regularized Mahalanobis detectors, and a configurable centroid/PCA score combiner. Synthetic examples and automated checks are included. The shared scenario, budget, seed, and method settings are recorded in [the experiment protocol](configs/README.md). The shared spatial indices and RF runner are available. The audited anomaly-method runner supports the fixed experiment grid; see [reproduction instructions](ANOMALY_RUNS.md). Real results are stored separately from synthetic examples.
+The project evaluates five unknown-detection methods under 18 conditions on the Pavia University scene. The [frozen reference results](results/spatial_b30_buf3_seed81/anomaly/summary.csv) provide the numbers for the final report and presentation. The [final evidence guide](reports/final_evidence/README.md) links the class-level diagnostics and identifies the limitations. Follow the [reproduction instructions](ANOMALY_RUNS.md) to verify the benchmark and rerun it in an isolated directory.
 
-## Goal and planned comparisons
+## Goal and evaluated methods
 
 Classify known land-cover categories while rejecting withheld categories as unknown using Pavia University hyperspectral data.
 
@@ -18,7 +18,7 @@ Classify known land-cover categories while rejecting withheld categories as unkn
 
 ## First-time setup on Windows
 
-Install Git and Python first. The initial environment was verified with Python 3.9.13. Before formal shared runs, agree on the same Python major/minor version on both laptops. Coordinate version changes and recheck dependencies together.
+Install Git and Python 3.9 first. The Windows reference and clean installation were verified with Python 3.9.13.
 
 ```powershell
 git clone https://github.com/BUmutGUNDUZ/aid202-project04-open-set-hsi.git
@@ -28,6 +28,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 .\.venv\Scripts\python.exe -m pip check
 ```
+
+On macOS or Linux, create the virtual environment with `python3.9 -m venv .venv` and invoke `.venv/bin/python`. The frozen measurements were generated on Windows AMD64. The evidence guide describes the observed macOS ARM64 differences.
 
 If the repository already exists on your laptop, run the setup commands inside that existing folder instead of cloning again. Calling the environment's Python directly avoids requiring PowerShell activation-policy changes.
 
@@ -40,7 +42,7 @@ The original `PaviaU.mat` and `PaviaU_gt.mat` files are included under `data/raw
 - Exclude label 0 from quantitative evaluation. It means unlabeled, not unknown.
 - Withheld classes must be absent from training and validation.
 - Fit scaling, class centroids, PCA, covariance estimators and classifiers on the known training samples available under that run's label budget.
-- Choose settings and rejection thresholds using known validation examples only. Keep unknown test labels and the test region out of model selection.
+- Fit score normalization and choose rejection thresholds using known validation examples only. The two experimental scenarios were motivated by exploratory class means computed over the labeled scene, which included test-region labels. Detector performance played no role in choosing scenarios. See the final evidence guide for the scope of inference.
 - Target 5% rejection of known validation examples; measure actual test false rejection separately.
 - All methods use the same samples and base classifier for a given scenario, budget and seed. Rejected known samples count as errors.
 - Define and save spatial partitions before the main experiments. Blocks alone do not eliminate all spatial dependence.

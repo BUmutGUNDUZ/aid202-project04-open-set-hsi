@@ -1,0 +1,65 @@
+{
+  "frozen_commit": "aa1597de8815838aa03371321eefafc13d6de0e7",
+  "max_absolute_metric_difference_by_method": {
+    "centroid_distance": {
+      "actual_val_false_rejection_rate": 0.0,
+      "auroc": 0.0,
+      "closed_set_known_macro_f1": 0.0,
+      "known_false_rejection_rate": 0.0,
+      "known_macro_f1": 0.0,
+      "threshold": 0.0,
+      "unknown_precision": 0.0,
+      "unknown_recall": 0.0
+    },
+    "combined": {
+      "actual_val_false_rejection_rate": 0.0,
+      "auroc": 0.0,
+      "closed_set_known_macro_f1": 0.0,
+      "known_false_rejection_rate": 0.0,
+      "known_macro_f1": 0.0,
+      "threshold": 0.0,
+      "unknown_precision": 0.0,
+      "unknown_recall": 0.0
+    },
+    "pca_reconstruction": {
+      "actual_val_false_rejection_rate": 0.0,
+      "auroc": 0.0,
+      "closed_set_known_macro_f1": 0.0,
+      "known_false_rejection_rate": 0.0,
+      "known_macro_f1": 0.0,
+      "threshold": 0.0,
+      "unknown_precision": 0.0,
+      "unknown_recall": 0.0
+    },
+    "rf_confidence": {
+      "actual_val_false_rejection_rate": 0.0,
+      "auroc": 0.0,
+      "closed_set_known_macro_f1": 0.0,
+      "known_false_rejection_rate": 0.0,
+      "known_macro_f1": 0.0,
+      "threshold": 0.0,
+      "unknown_precision": 0.0,
+      "unknown_recall": 0.0
+    },
+    "rx_mahalanobis": {
+      "actual_val_false_rejection_rate": 0.0,
+      "auroc": 0.0,
+      "closed_set_known_macro_f1": 0.0,
+      "known_false_rejection_rate": 0.0,
+      "known_macro_f1": 0.0,
+      "threshold": 0.0,
+      "unknown_precision": 0.0,
+      "unknown_recall": 0.0
+    }
+  },
+  "reproduction_commit": "6014f6ec882bd175eb67d116c6e141e21188ba7c",
+  "reproduction_environment": {
+    "machine": "AMD64",
+    "numpy_version": "2.0.2",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.9.13",
+    "sklearn_version": "1.6.1"
+  },
+  "rows_compared": 90,
+  "rows_with_different_decision_counts": 0
+}

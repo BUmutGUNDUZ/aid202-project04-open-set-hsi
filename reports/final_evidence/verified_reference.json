@@ -1,0 +1,16 @@
+{
+  "class_rows": 810,
+  "code_commit": "aa1597de8815838aa03371321eefafc13d6de0e7",
+  "method_rows": 90,
+  "representative_budget": 30,
+  "sha256": {
+    "all_metrics.csv": "145bfdf76cf8b572ebcac780bb276403fce73b93df3e4beb05e40fad3d68ccfe",
+    "per_class_metrics.csv": "e325c191171d4b6a5163be5e975b27973a7ecfc52a8ef8ee8b9a2ee5bc4f0ac6",
+    "run_manifest.json": "e52d1db76ea7e5c5f767fececcf0e65ede125c47399d9511fa07e570f0c52a9d",
+    "shared_grid_comparison.json": "d496b0f9a2afdfaf4f0a872e050551961081f506ad99fa907f831c45830f3355",
+    "split_audit.json": "a8e4f70fea80f53df3cf8ecead261494a91ea9027d12937d52fb01196b5421ae",
+    "summary.csv": "0bb91dc49f67a7842cfe14c331f833445c9fb1931bc9ab24178e1c0db18ff1a9"
+  },
+  "source": "results/spatial_b30_buf3_seed81/anomaly",
+  "split_id": "spatial_b30_buf3_seed81"
+}

@@ -1,9 +1,7 @@
 """Audit the shared split and run the fixed open-set experiment grid.
 
-Run: python -m src.anomaly_experiments --all
-No hyperparameter, class scenario, split, or threshold is selected on test data.
-Scores are produced by the shared baseline pipeline, including its fitted
-CentroidDetector and the same PCA model for both centroid and residual scores.
+Use a fresh output directory for each run. The saved scenario and split are
+fixed before scoring; calibration uses only known validation pixels.
 """
 
 import argparse
@@ -28,6 +26,14 @@ from .splits import (load_experiment_splits, create_spatial_blocks,
 
 ROOT = Path(__file__).resolve().parents[1]
 METHODS = list(SHARED_METHODS)
+
+
+def default_run_directory(split_id):
+    return ROOT / 'data' / 'processed' / 'reproduction' / split_id
+
+
+def saved_results_directory(split_id):
+    return ROOT / 'results' / split_id / 'anomaly'
 
 
 def require(condition, message):
@@ -192,22 +198,23 @@ def main():
     parser.add_argument('--scenario', choices=['A', 'B'], default='A')
     parser.add_argument('--budget', type=int, choices=[10, 30, 100], default=10)
     parser.add_argument('--seed', type=int, choices=[0, 1, 2], default=0)
+    parser.add_argument('--output-dir', type=Path, help='New directory for results and local score caches.')
     args = parser.parse_args()
-    image, ground_truth = load_dataset()
-    X, y, coordinates = get_labeled_pixels(image, ground_truth)
     config, splits = load_experiment_splits()
-    output = ROOT / 'results' / config['split_id'] / 'anomaly'
-    cache = ROOT / 'data' / 'processed' / 'anomaly_runs' / config['split_id']
+    run = (args.output_dir or default_run_directory(config['split_id'])).resolve()
+    if run.exists():
+        parser.error(f'Output already exists: {run}. Choose a new --output-dir.')
+    output = run / 'results'
+    cache = run / 'scores'
     source = provenance()
-    raw_manifest = json.loads((ROOT / 'data' / 'raw_manifest.json').read_text())
+    raw_manifest = json.loads((ROOT / 'data' / 'raw_manifest.json').read_text(encoding='utf-8'))
     for name, info in raw_manifest['files'].items():
         require(digest(ROOT / 'data' / 'raw' / name) == info['sha256'], 'Raw checksum mismatch: ' + name)
+    image, ground_truth = load_dataset()
+    X, y, coordinates = get_labeled_pixels(image, ground_truth)
     audit, _ = audit_split(config, splits, y, coordinates, image.shape)
+    run.mkdir(parents=True, exist_ok=False)
     write_json(output / 'split_audit.json', audit)
-    write_json(output / 'run_manifest.json', {**source, 'split_id': config['split_id'],
-               'raw_data': raw_manifest, 'methods': METHODS,
-               'scope': 'full_grid' if args.all else 'single_condition',
-               'centroid_note': 'Shared CentroidDetector and compute_method_scores pipeline.'})
     conditions = [(s, b, seed) for s in splits for b in config['sampling']['training_budgets']
                   for seed in config['sampling']['experiment_seeds']] if args.all else [(args.scenario, args.budget, args.seed)]
     print(f"Split audit passed for {audit['conditions_checked']} conditions.", flush=True)
@@ -215,6 +222,10 @@ def main():
         rows = run_condition(X, y, coordinates, config, splits, scenario, budget, seed, output, cache, source)
         print(f'{scenario} budget={budget} seed={seed}: ' + ', '.join(
             f"{r['method']} AUROC={r['auroc']:.3f}" for r in rows), flush=True)
+    write_json(output / 'run_manifest.json', {**source, 'split_id': config['split_id'],
+               'raw_data': raw_manifest, 'methods': METHODS,
+               'scope': 'full_grid' if args.all else 'single_condition',
+               'centroid_note': 'Shared CentroidDetector and compute_method_scores pipeline.'})
     print(f'Results: {output}')
     print(f'Local score cache: {cache}')
 
