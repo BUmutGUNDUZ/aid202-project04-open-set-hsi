@@ -1,5 +1,7 @@
 # Progress-report working material
 
+For final results, debugging evidence and figures, see the [final evidence guide](final_evidence/README.md).
+
 This folder contains the methods, related-work and discussion contribution.
 It is not a finished group submission. The team's data/setup sections,
 overall narrative, formatting and review must be assembled in the instructor's

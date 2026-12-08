@@ -1,50 +1,27 @@
-# Reproducing the real-data experiments
+# Verify and reproduce the real-data experiments
 
-This workflow reuses the shared RF code without changing the data/baseline
-contributor's files or the earlier RF pilot. Run from the repository root:
+Start from a Git clone and use the environment in the [setup guide](README.md). A Git clone supplies the original data, split file, and historical commit used to verify the results. The commands below use `python` from the project's virtual environment. On Windows you can also replace `python` with `.\.venv\Scripts\python.exe`.
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m src.anomaly_experiments --scenario A --budget 10 --seed 0
-.\.venv\Scripts\python.exe -m src.anomaly_experiments --all
-.\.venv\Scripts\python.exe -m src.anomaly_analysis
+## Verify the final reference results
+
+```text
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python -m src.final_review --output-dir data/processed/final-review
 ```
 
-The full grid has 18 conditions and five methods: RF confidence, shared
-centroid distance, PCA residual, RX, and the fixed centroid/PCA combination.
-Each condition shares the same RF predictions, training indices and test set.
-Preprocessing and models use budgeted known training data only. Normalization
-and thresholds use known validation data only; no test-based tuning is used.
+The last command audits the data and spatial split, verifies the historical source hashes and all 90 saved result rows, and checks the class counts, calibration limits and aggregate rates. It creates class-level diagnostics and an exploratory spectral-angle table. See the [final evidence guide](reports/final_evidence/README.md) for the data used in the report and presentation.
 
-The runner calls `src.experiments.compute_method_scores` directly. Centroid and PCA residual scores share the fitted `CentroidDetector`; the temporary reference adapter is no longer used.
+## Run all experiments again
 
-## Outputs
+```text
+python -m src.anomaly_experiments --all --output-dir data/processed/reproduction-1
+python -m src.anomaly_analysis --output-dir data/processed/reproduction-1
+python -m src.final_review --rerun data/processed/reproduction-1 --output-dir data/processed/review-reproduction-1
+```
 
-- `results/spatial_b30_buf3_seed81/anomaly/`: 90 per-method result files,
-  combined metrics, mean/sample-SD summaries, per-class outcomes, split audit,
-  source manifest, a pilot comparison and a full shared-grid comparison.
-- `data/processed/anomaly_runs/spatial_b30_buf3_seed81/`: compressed per-pixel
-  scores, indices, thresholds and predictions. Ignored by Git; rerun the grid
-  to recreate them before regenerating figures on another laptop.
-- `figures/spatial_b30_buf3_seed81/anomaly/`: exportable PNG/PDF figures.
-- `reports/`: working report sections, verified references and findings.
+To run one case, use `python -m src.anomaly_experiments --scenario A --budget 10 --seed 0 --output-dir data/processed/smoke-1`. Choose a fresh directory for the next run. The analysis command expects the full grid. It reads that run's scores and stores the summaries, diagnostics and figures in the same run directory. `src.final_review --rerun` compares metrics and decision counts against the frozen results. The older baseline runner stores its local output in `data/processed/shared_runner/`.
 
-Use a committed source tree. Manifests record source/split/raw-data hashes,
-code version, settings and environment information. Original data and saved
-split indices are not modified. The prior RF pilot is preserved unchanged;
-any difference is recorded, not used as a tuning target. Local RF agreement
-is checked directly against the shared experiment runner.
+Each experiment logs the code version, source and data hashes, split, settings and environment. A completed run contains `results/`, `scores/` and, after analysis, `figures/`. Per-pixel caches remain in ignored `data/processed/` directories. The frozen reference is `results/spatial_b30_buf3_seed81/anomaly/`. The neighboring historical runs document earlier results and the cross-platform comparison.
 
-Error bars are sample standard deviations across seeds 0/1/2, not confidence
-intervals. Only one spatial partition and one scene are studied. AUROC measures
-ranking; recall/precision depend on the chosen operating threshold. An AUROC
-improvement need not improve recall at that threshold.
-
-Representative maps always use A/B, budget 30, seed 0; cases are not selected
-by performance. Gray means outside labeled test pixels. Heatmap clipping uses
-known-validation percentiles for display only; metrics and decisions use the
-original, unclipped scores. The centroid module is integrated. The final group report still requires
-assembly in the instructor template and team review.
-
-The earlier local reference run is preserved under `results/spatial_b30_buf3_seed81/reference_run_10d5084/`; it is not mixed into current summaries.
+All five methods share the same saved train, validation, and test indices for each of the 18 conditions. Scaling and detectors use budgeted known training samples. Normalization and thresholds use known validation samples. Error bars are sample standard deviations across seeds 0, 1 and 2 on one fixed spatial partition. Representative maps use budget 30 and seed 0 in both scenarios. Gray denotes pixels outside the labeled test set. Heatmap color ranges use the 1st and 99th validation percentiles. Decisions use the original scores.

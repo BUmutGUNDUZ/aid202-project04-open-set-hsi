@@ -26,7 +26,7 @@ from .methods import (
 )
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-RESULTS_DIR = ROOT_DIR / "results"
+RESULTS_DIR = ROOT_DIR / "data" / "processed" / "shared_runner"
 TARGET_FRR = 0.05
 METHODS = (
     "rf_confidence",

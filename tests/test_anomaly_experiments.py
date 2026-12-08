@@ -47,6 +47,22 @@ def test_shared_centroid_ignores_discarded_direction():
     np.testing.assert_allclose(reference.reconstruction_scores([[0, 0], [0, 100]]), [0, 5000])
 
 
+def test_experiment_cli_preserves_existing_output(tmp_path, monkeypatch, capsys):
+    from src.anomaly_experiments import main
+
+    archive = tmp_path / 'run'
+    results = archive / 'results'
+    results.mkdir(parents=True)
+    saved = results / 'run_manifest.json'
+    saved.write_text('{"saved": true}', encoding='utf-8')
+    monkeypatch.setattr('sys.argv', ['anomaly_experiments', '--all', '--output-dir', str(archive)])
+    with pytest.raises(SystemExit) as error:
+        main()
+    assert error.value.code == 2
+    assert 'Output already exists' in capsys.readouterr().err
+    assert saved.read_text(encoding='utf-8') == '{"saved": true}'
+
+
 def test_real_condition_writes_aligned_reproducible_results(real_data, tmp_path):
     shape, X, y, coordinates, config, splits = real_data
     source = provenance()

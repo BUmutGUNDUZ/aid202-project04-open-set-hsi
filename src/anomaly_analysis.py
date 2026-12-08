@@ -6,7 +6,7 @@ Representative maps always use budget 30 and seed 0 in both scenarios; cases
 are not selected by test performance. Gray map pixels are outside evaluation.
 """
 
-import csv
+import argparse
 import json
 from pathlib import Path
 
@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_curve
 
-from .anomaly_experiments import ROOT, METHODS, require
+from .anomaly_experiments import ROOT, METHODS, default_run_directory, require
 from .splits import load_experiment_splits
 
 NAMES = {'rf_confidence': 'RF confidence', 'centroid_distance': 'Centroid distance',
@@ -155,7 +155,7 @@ def per_class_results(frame, config, cache_directory):
 
 
 
-def compare_shared_grid(frame, directory):
+def compare_shared_grid(frame, directory, reference_directory):
     """Compare saved teammate results without changing either run or settings."""
     metrics = ['threshold', 'auroc', 'known_macro_f1', 'unknown_precision',
                'unknown_recall', 'known_false_rejection_rate',
@@ -164,7 +164,7 @@ def compare_shared_grid(frame, directory):
     reference_commits = set()
     for row in frame.to_dict('records'):
         name = f"{row['method']}_{row['scenario']}_{row['budget']}_{row['seed']}.csv"
-        path = directory.parent / name
+        path = reference_directory / name
         require(path.is_file(), 'Missing shared grid result: ' + name)
         reference = read_metrics(path)
         require(len(reference) == 1, 'Expected one shared result: ' + name)
@@ -192,14 +192,32 @@ def compare_shared_grid(frame, directory):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output-dir', type=Path, help='Directory created by the full experiment run.')
+    args = parser.parse_args()
     config, splits = load_experiment_splits()
-    directory = ROOT / 'results' / config['split_id'] / 'anomaly'
-    cache_directory = ROOT / 'data' / 'processed' / 'anomaly_runs' / config['split_id']
-    figure_directory = ROOT / 'figures' / config['split_id'] / 'anomaly'
-    files = [path for method in METHODS for path in directory.glob(method + '_*_*_*.csv')]
-    require(len(files) == 90, 'Expected 5 methods x 18 conditions; run the full grid first')
-    frame = pd.concat([read_metrics(p) for p in files], ignore_index=True)
+    run = (args.output_dir or default_run_directory(config['split_id'])).resolve()
+    directory = run / 'results'
+    cache_directory = run / 'scores'
+    figure_directory = run / 'figures'
+    require(run != ROOT / 'results' and ROOT / 'results' not in run.parents,
+            'Use a reproduction directory outside the tracked results folder')
+    reference_directory = ROOT / 'results' / config['split_id']
+    require((directory / 'run_manifest.json').is_file(), 'No completed run manifest; run the full grid first')
     manifest = json.loads((directory / 'run_manifest.json').read_text())
+    require(manifest['scope'] == 'full_grid', 'Only a complete experiment grid can be summarized')
+    conditions = [(scenario, budget, seed) for scenario in splits
+                  for budget in config['sampling']['training_budgets']
+                  for seed in config['sampling']['experiment_seeds']]
+    frames = []
+    for scenario, budget, seed in conditions:
+        for method in METHODS:
+            name = f'{method}_{scenario}_{budget}_{seed}.csv'
+            row = read_metrics(directory / name)
+            identity = list(row[['scenario', 'budget', 'seed', 'method']].itertuples(index=False, name=None))
+            require(identity == [(scenario, budget, seed, method)], f'Unexpected experiment identity: {name}')
+            frames.append(row)
+    frame = pd.concat(frames, ignore_index=True)
     require(set(frame.code_commit) == {manifest['code_commit']}, 'Mixed source versions in results')
     require(set(frame.split_id) == {config['split_id']}, 'Mixed spatial splits in results')
     for scenario in splits:
@@ -215,7 +233,7 @@ def main():
     classes.to_csv(directory / 'per_class_metrics.csv', index=False)
     classes.groupby(['scenario', 'budget', 'method', 'class_id', 'role'])[
         ['rejection_rate', 'correct_final_decision_rate']].agg(['mean', 'std']).to_csv(directory / 'per_class_summary.csv')
-    pilot_path = ROOT / 'results' / config['split_id'] / 'rf_confidence_A_30_0.csv'
+    pilot_path = reference_directory / 'rf_confidence_A_30_0.csv'
     if pilot_path.exists():
         pilot = read_metrics(pilot_path).iloc[0]
         current = frame[(frame.method == 'rf_confidence') & (frame.scenario == 'A')
@@ -227,7 +245,7 @@ def main():
                       'differences': {metric: float(current[metric] - pilot[metric])
                                       for metric in ['auroc', 'known_macro_f1', 'unknown_recall', 'known_false_rejection_rate']}}
         (directory / 'pilot_comparison.json').write_text(json.dumps(comparison, indent=2) + '\n')
-    compare_shared_grid(frame, directory)
+    compare_shared_grid(frame, directory, reference_directory)
     budget_figures(summary, figure_directory)
     representative_figures(config, cache_directory, figure_directory)
     print(summary[['scenario', 'budget', 'method', 'auroc_mean', 'unknown_recall_mean',
