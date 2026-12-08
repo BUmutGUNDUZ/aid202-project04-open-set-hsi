@@ -1,0 +1,25 @@
+# Evidence for the final report and presentation
+
+Use the [audited reference summary](../../results/spatial_b30_buf3_seed81/anomaly/summary.csv) for all reported performance numbers. The [run manifest](../../results/spatial_b30_buf3_seed81/anomaly/run_manifest.json) records source commit `aa1597de8815838aa03371321eefafc13d6de0e7`, the exact split and the reference environment. The grid covers five methods, two scenarios, three budgets and three seeds. [Reference verification](verified_reference.json) records the verified source and result hashes.
+
+## What to show
+
+| Question | Evidence | Main observation |
+| --- | --- | --- |
+| Does the unknown class matter? | [AUROC by budget](../../figures/spatial_b30_buf3_seed81/anomaly/auroc_vs_budget.png) and [ROC curves with the validation-calibrated operating points](../../figures/spatial_b30_buf3_seed81/anomaly/representative_roc.png) | At 30 labels per known class, PCA has mean AUROC 0.2379 on Bitumen and 0.9993 on Painted metal sheets. Its mean unknown recall is 0.17% and 99.84%, respectively. |
+| Does the combined score improve the components? | [Complete summary](../../results/spatial_b30_buf3_seed81/anomaly/summary.csv) | At budget 30, the equal-weight combination has lower mean AUROC than PCA in both scenarios. It also rejects more known pixels than PCA in scenario B (3.77% versus 3.28%). In A it rejects slightly fewer known pixels, with zero unknown recall. |
+| Which known categories are most affected? | [False-rejection heatmap (PNG)](known_class_false_rejection_budget30.png), [vector figure (PDF)](known_class_false_rejection_budget30.pdf), and [class-level table](class_diagnostics_budget30.csv) | At budget 30, RF rejects 25.3% of known Bare soil in A, versus 9.1% of all known test pixels. Centroid distance rejects 27.9% of Bare soil in B, versus 8.6% overall. These are means across the same three seeds. |
+| Why might Bitumen be difficult? | [Test-pixel angles to known training class means](unknown_spectral_angles_budget30.csv) | Asphalt is the nearest known mean by raw spectral angle for 345–346 of 381 Bitumen test pixels across the three budget-30 seeds (90.6–90.8%). The median angle to Asphalt is 2.80–2.87°. In B, the top mean by nearest count switches between Asphalt and Bitumen, with angles around 18–19°. |
+
+The spectral-angle table is a post hoc diagnostic. For each seed, it compares each withheld test spectrum to the mean of each known class computed from that seed's 30 training spectra. `nearest_count` counts the pixels for which that class mean had the smallest angle across all known classes. The quartiles describe angles from all withheld pixels to the specified class mean. The three seeds reuse the test pixels, so the per-seed counts are repeated comparisons of the same locations. Spectral proximity is consistent with the difficulty of detecting Bitumen, and the actual detectors operate on different representations. The angle result does not establish a cause or provide an additional detector's test performance.
+
+For the class-level table, `rejection_mean` is the false-rejection rate for known classes and detection recall for a withheld class. `correct_decision_mean` additionally requires a correct accepted label for a known pixel. The table reports three-seed means and sample standard deviations. The 5% target is set on known validation pixels. Different classes and the test split can have higher rejection rates.
+
+## Reproduction and limits
+
+- A clean Windows AMD64 clone and fresh environment passed all 66 tests. The full rerun reproduced all eight compared metrics and all four decision counts for every saved result row. The [machine-readable comparison](reproduction_comparison.json) records the exact deltas and rerun commit. The verification audited 90 method rows and 810 class rows.
+- The [earlier cross-environment comparison](../../results/spatial_b30_buf3_seed81/anomaly/shared_grid_comparison.json) records RF differences between the saved Windows AMD64 and macOS ARM64 runs. The largest differences are 0.01104 AUROC and 4.84 percentage points of unknown recall. The cause remains unverified. Use the audited Windows series for comparable report values.
+- Both scenarios use a single scene and a single spatial partition. Scenario design used labeled-scene exploratory spectra, including pixels in the test region. Model fitting, normalization and thresholds used designated training or known validation samples. Interpret the results as conditional on the fixed experimental design.
+- Even the smallest training budget of 80 labels uses 800 known validation labels. Report both numbers. The three seeds vary training draws on the same partition and cannot demonstrate geographic generalization.
+
+Use the [reproduction guide](../../ANOMALY_RUNS.md) to regenerate the tables and figure. The main five-method experiment grid and its settings remain the reference for the final submission. Any further scene or method comparison would need a separately defined evaluation.
