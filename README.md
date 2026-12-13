@@ -103,7 +103,6 @@ The example uses synthetic 103-feature data with the shared 100-tree RF, 95% PCA
 | `examples/` | Synthetic usage examples |
 | `tests/` | Automated evaluation checks |
 | `configs/` | Shared settings and split definitions |
-| `notebooks/` | Exploration |
 | `data/raw/` | The two versioned original Pavia University files |
 | `data/processed/` | Local derived data, ignored by Git |
 | `results/` | Compact result tables and run metadata |
