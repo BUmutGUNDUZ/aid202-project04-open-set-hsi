@@ -1,0 +1,194 @@
+{
+  "additional_scenarios": {
+    "C": 1,
+    "D": 2,
+    "E": 3
+  },
+  "class_partition_counts": {
+    "1": {
+      "excluded": 1152,
+      "test": 789,
+      "train": 3689,
+      "validation": 1001
+    },
+    "2": {
+      "excluded": 3836,
+      "test": 1970,
+      "train": 8307,
+      "validation": 4536
+    },
+    "3": {
+      "excluded": 471,
+      "test": 332,
+      "train": 862,
+      "validation": 434
+    },
+    "4": {
+      "excluded": 743,
+      "test": 450,
+      "train": 1432,
+      "validation": 439
+    },
+    "5": {
+      "excluded": 413,
+      "test": 620,
+      "train": 150,
+      "validation": 162
+    },
+    "6": {
+      "excluded": 1579,
+      "test": 901,
+      "train": 1940,
+      "validation": 609
+    },
+    "7": {
+      "excluded": 380,
+      "test": 381,
+      "train": 312,
+      "validation": 257
+    },
+    "8": {
+      "excluded": 752,
+      "test": 357,
+      "train": 2145,
+      "validation": 428
+    },
+    "9": {
+      "excluded": 227,
+      "test": 214,
+      "train": 378,
+      "validation": 128
+    }
+  },
+  "conditions_checked": 45,
+  "data_sha256": {
+    "PaviaU.mat": "28447fa87f7a5797845e9a189c0da85e23b1d06a4ba7361e5ff44efbf834d2fb",
+    "PaviaU_gt.mat": "23f6a426928f9b32984adffe659e29f554f9fb6c93b5a107528d308d5087a829"
+  },
+  "excluded_labeled_percent": 22.332616420422667,
+  "excluded_labeled_pixels": 9553,
+  "labeled_pixels": 42776,
+  "original_scenarios": {
+    "A": 7,
+    "B": 5
+  },
+  "scenarios": {
+    "A": {
+      "known_classes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "n_test": 6014,
+      "n_test_unknown": 381,
+      "n_validation": 800,
+      "unknown_classes": [
+        7
+      ]
+    },
+    "B": {
+      "known_classes": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_test": 6014,
+      "n_test_unknown": 620,
+      "n_validation": 800,
+      "unknown_classes": [
+        5
+      ]
+    },
+    "C": {
+      "known_classes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_test": 6014,
+      "n_test_unknown": 789,
+      "n_validation": 800,
+      "unknown_classes": [
+        1
+      ]
+    },
+    "D": {
+      "known_classes": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_test": 6014,
+      "n_test_unknown": 1970,
+      "n_validation": 800,
+      "unknown_classes": [
+        2
+      ]
+    },
+    "E": {
+      "known_classes": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_test": 6014,
+      "n_test_unknown": 332,
+      "n_validation": 800,
+      "unknown_classes": [
+        3
+      ]
+    }
+  },
+  "selection_rule": "three lowest previously unused class IDs",
+  "source": {
+    "code_commit": "e9b19669727138bf6b2561093fb725c5c09c60a0",
+    "machine": "AMD64",
+    "numpy_version": "2.0.2",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.9.13",
+    "sklearn_version": "1.6.1",
+    "source_dirty": false,
+    "source_sha256": {
+      "configs/splits.json": "88bf8c8979e1802005afb39df204ec2d129062a70198e9d732aa766bd66adc5b",
+      "requirements-lock.txt": "472191b7c82055b894e7c6c4cc7d8904d20e075208796754471b0e917cb23c97",
+      "src/anomaly_analysis.py": "8c889bd190cdb71e9bb3b9b5151fa73cdd478992ae1d684ccb0fdf352396a3d9",
+      "src/anomaly_experiments.py": "6017f07645d2879a441accd007e4de2cf951f4839e3d25e1907dafc8525c2ea2",
+      "src/baselines.py": "337ce53d84b5f7da202b0d754edd211c32e7c7b86d032c893a68509efcf24302",
+      "src/data.py": "40b0da61329cc0272dff367a492183d3511b55f5e1f75c7773fee2f586e2ed33",
+      "src/diagnostics.py": "7201888fb15fa1384f795e7f58b6dfa53e2c952e2cd923eaa4bddd2e95a2f8e8",
+      "src/evaluation.py": "9911f56bbbfcac39c0b75922f45947cb0738e1f0c53c39132a686ac23d592fbb",
+      "src/experiments.py": "e7cf572e450ebd8339f759dd3477a0ee333d6c097f77f7dc6ca198b2a2dabdd4",
+      "src/final_review.py": "792b487e5b070ddbb479d2a589e51d56a9d23e290ddf0718215708e251b8f3ef",
+      "src/methods.py": "9d275cef813257401dd00e6b50fb742af876955177858042f90b3c1a3d267583",
+      "src/splits.py": "9cb3f0d123bf5ebcda767a06ae3dbe35c22c4fc812c761bf355f72f79fa63d26"
+    }
+  },
+  "spatial_and_sampling_checks": "passed",
+  "split_id": "spatial_b30_buf3_seed81",
+  "validation_seed": 123
+}

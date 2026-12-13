@@ -25,3 +25,15 @@ To run one case, use `python -m src.anomaly_experiments --scenario A --budget 10
 Each experiment logs the code version, source and data hashes, split, settings and environment. A completed run contains `results/`, `scores/` and, after analysis, `figures/`. Per-pixel caches remain in ignored `data/processed/` directories. The frozen reference is `results/spatial_b30_buf3_seed81/anomaly/`. The neighboring historical runs document earlier results and the cross-platform comparison.
 
 All five methods share the same saved train, validation, and test indices for each of the 18 conditions. Scaling and detectors use budgeted known training samples. Normalization and thresholds use known validation samples. Error bars are sample standard deviations across seeds 0, 1 and 2 on one fixed spatial partition. Representative maps use budget 30 and seed 0 in both scenarios. Gray denotes pixels outside the labeled test set. Heatmap color ranges use the 1st and 99th validation percentiles. Decisions use the original scores.
+
+## Reproduce the expanded five-class evaluation
+
+Run the following from the repository root with the locked Python environment on Windows:
+
+```powershell
+python -m src.class_extension --output-dir data/processed/class-extension
+```
+
+Use a new or empty output directory. The extension evaluates Asphalt, Meadows, and Gravel alongside the two frozen scenarios. It uses the original spatial partition, nested training budgets, three training seeds, and 800 known validation labels per run. It checks the known-only split, the empirical rejection cap, and AUROC computed directly from score ranks. It also compares all 90 original method rows with the frozen Windows reference.
+
+The [archived extension evidence](results/spatial_b30_buf3_seed81/class_extension/) includes 225 per-seed method rows, their summaries, the split audit, the budget-30 score distributions, the raw spectral proximity summary, and the score-distribution figure. The runner reproduces those files in the separate output directory.
