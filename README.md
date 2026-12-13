@@ -2,15 +2,11 @@
 
 AID202, Fall 2026. Team: Baki Umut Gündüz and Sude Gündüz.
 
-## Final submission and reproduction
+## Final experiments and reproduction
 
 The final evaluation covers five individually withheld classes in the Pavia University scene. It compares five rejection scores across 45 conditions, yielding 225 method results.
 
-- [Final report, ICLR 2027](submission/Project04_Final_Report_ICLR2027.pdf)
-- [Final report, ICML 2023](submission/Project04_Final_Report_ICML2023.pdf)
-- [Final presentation](submission/Project04_Final_Presentation.pptx)
-
-The two report PDFs have the same content. The [original results](results/spatial_b30_buf3_seed81/anomaly/summary.csv) cover Bitumen and Painted metal sheets. The [expanded results](results/spatial_b30_buf3_seed81/class_extension/extension_summary.csv) also cover Asphalt, Meadows, and Gravel. The [score-distribution figure](results/spatial_b30_buf3_seed81/class_extension/extension_score_distributions.pdf) shows how PCA and Random Forest scores relate to the calibrated thresholds. See the [reproduction instructions](ANOMALY_RUNS.md) and the [class-level evidence guide](reports/final_evidence/README.md).
+The [original results](results/spatial_b30_buf3_seed81/anomaly/summary.csv) cover Bitumen and Painted metal sheets. The [expanded results](results/spatial_b30_buf3_seed81/class_extension/extension_summary.csv) also cover Asphalt, Meadows, and Gravel. The [score-distribution figure](results/spatial_b30_buf3_seed81/class_extension/extension_score_distributions.pdf) shows how PCA and Random Forest scores relate to the calibrated thresholds. See the [reproduction instructions](ANOMALY_RUNS.md) and the [class-level evidence guide](reports/final_evidence/README.md).
 
 ## Goal and evaluated methods
 
