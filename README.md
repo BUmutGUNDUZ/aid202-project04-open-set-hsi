@@ -4,7 +4,13 @@ AID202, Fall 2026. Team: Baki Umut Gündüz and Sude Gündüz.
 
 ## Final submission and reproduction
 
-The project evaluates five unknown-detection methods under 18 conditions on the Pavia University scene. The [frozen reference results](results/spatial_b30_buf3_seed81/anomaly/summary.csv) provide the numbers for the final report and presentation. The [final evidence guide](reports/final_evidence/README.md) links the class-level diagnostics and identifies the limitations. Follow the [reproduction instructions](ANOMALY_RUNS.md) to verify the benchmark and rerun it in an isolated directory.
+The final evaluation covers five individually withheld classes in the Pavia University scene. It compares five rejection scores across 45 conditions, yielding 225 method results.
+
+- [Final report, ICLR 2027](submission/Project04_Final_Report_ICLR2027.pdf)
+- [Final report, ICML 2023](submission/Project04_Final_Report_ICML2023.pdf)
+- [Final presentation](submission/Project04_Final_Presentation.pptx)
+
+The two report PDFs have the same content. The [original results](results/spatial_b30_buf3_seed81/anomaly/summary.csv) cover Bitumen and Painted metal sheets. The [expanded results](results/spatial_b30_buf3_seed81/class_extension/extension_summary.csv) also cover Asphalt, Meadows, and Gravel. The [score-distribution figure](results/spatial_b30_buf3_seed81/class_extension/extension_score_distributions.pdf) shows how PCA and Random Forest scores relate to the calibrated thresholds. See the [reproduction instructions](ANOMALY_RUNS.md) and the [class-level evidence guide](reports/final_evidence/README.md).
 
 ## Goal and evaluated methods
 
@@ -42,7 +48,7 @@ The original `PaviaU.mat` and `PaviaU_gt.mat` files are included under `data/raw
 - Exclude label 0 from quantitative evaluation. It means unlabeled, not unknown.
 - Withheld classes must be absent from training and validation.
 - Fit scaling, class centroids, PCA, covariance estimators and classifiers on the known training samples available under that run's label budget.
-- Fit score normalization and choose rejection thresholds using known validation examples only. The two experimental scenarios were motivated by exploratory class means computed over the labeled scene, which included test-region labels. Detector performance played no role in choosing scenarios. See the final evidence guide for the scope of inference.
+- Fit score normalization and choose rejection thresholds using known validation examples only. The two original scenarios were motivated by exploratory class means computed over the labeled scene, which included test-region labels. The extension uses the three lowest previously unused class IDs. Detector performance played no role in choosing scenarios.
 - Target 5% rejection of known validation examples; measure actual test false rejection separately.
 - All methods use the same samples and base classifier for a given scenario, budget and seed. Rejected known samples count as errors.
 - Define and save spatial partitions before the main experiments. Blocks alone do not eliminate all spatial dependence.
