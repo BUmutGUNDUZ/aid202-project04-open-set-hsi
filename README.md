@@ -109,3 +109,15 @@ The example uses synthetic 103-feature data with the shared 100-tree RF, 95% PCA
 [Pavia University files](https://huggingface.co/datasets/danaroth/pavia/tree/main)
 
 Use `PaviaU.mat` and `PaviaU_gt.mat`. `Pavia.mat` is a different scene.
+
+## Additional scientific validation
+
+The final evaluation also includes post-hoc threshold sensitivity
+and class-level failure analyses.
+
+- [Scientific validation and findings](reports/final_additional_analysis.md)
+- [Threshold sensitivity results](results/spatial_b30_buf3_seed81/threshold_sensitivity/)
+- [Extended failure analysis](results/spatial_b30_buf3_seed81/extended_failure_analysis/)
+
+These analyses preserve the original 5% validation false rejection
+target and do not tune models using unknown test classes.

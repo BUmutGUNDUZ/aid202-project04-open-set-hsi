@@ -1,0 +1,201 @@
+scenario,withheld_class,budget,method,predicted_class_id,predicted_class,count_mean,count_std,fraction_of_all_unknown_mean,fraction_of_all_unknown_std
+A,Bitumen,30,centroid_distance,1,Asphalt,191.66666666666666,8.08290376865476,0.5030621172353456,0.02121497052140357
+A,Bitumen,30,centroid_distance,2,Meadows,0.0,0.0,0.0,0.0
+A,Bitumen,30,centroid_distance,3,Gravel,189.33333333333334,8.08290376865476,0.49693788276465445,0.021214970521403587
+A,Bitumen,30,centroid_distance,4,Trees,0.0,0.0,0.0,0.0
+A,Bitumen,30,centroid_distance,5,Painted metal sheets,0.0,0.0,0.0,0.0
+A,Bitumen,30,centroid_distance,6,Bare soil,0.0,0.0,0.0,0.0
+A,Bitumen,30,centroid_distance,8,Self-blocking bricks,0.0,0.0,0.0,0.0
+A,Bitumen,30,centroid_distance,9,Shadows,0.0,0.0,0.0,0.0
+A,Bitumen,30,combined,1,Asphalt,191.66666666666666,8.08290376865476,0.5030621172353456,0.02121497052140357
+A,Bitumen,30,combined,2,Meadows,0.0,0.0,0.0,0.0
+A,Bitumen,30,combined,3,Gravel,189.33333333333334,8.08290376865476,0.49693788276465445,0.021214970521403587
+A,Bitumen,30,combined,4,Trees,0.0,0.0,0.0,0.0
+A,Bitumen,30,combined,5,Painted metal sheets,0.0,0.0,0.0,0.0
+A,Bitumen,30,combined,6,Bare soil,0.0,0.0,0.0,0.0
+A,Bitumen,30,combined,8,Self-blocking bricks,0.0,0.0,0.0,0.0
+A,Bitumen,30,combined,9,Shadows,0.0,0.0,0.0,0.0
+A,Bitumen,30,pca_reconstruction,1,Asphalt,191.66666666666666,8.08290376865476,0.5030621172353456,0.02121497052140357
+A,Bitumen,30,pca_reconstruction,2,Meadows,0.0,0.0,0.0,0.0
+A,Bitumen,30,pca_reconstruction,3,Gravel,188.66666666666666,7.505553499465137,0.49518810148731407,0.019699615484160434
+A,Bitumen,30,pca_reconstruction,4,Trees,0.0,0.0,0.0,0.0
+A,Bitumen,30,pca_reconstruction,5,Painted metal sheets,0.0,0.0,0.0,0.0
+A,Bitumen,30,pca_reconstruction,6,Bare soil,0.0,0.0,0.0,0.0
+A,Bitumen,30,pca_reconstruction,8,Self-blocking bricks,0.0,0.0,0.0,0.0
+A,Bitumen,30,pca_reconstruction,9,Shadows,0.0,0.0,0.0,0.0
+A,Bitumen,30,rf_confidence,1,Asphalt,188.0,10.816653826391969,0.49343832020997375,0.0283901675233385
+A,Bitumen,30,rf_confidence,2,Meadows,0.0,0.0,0.0,0.0
+A,Bitumen,30,rf_confidence,3,Gravel,186.0,7.211102550927978,0.4881889763779528,0.01892677834889233
+A,Bitumen,30,rf_confidence,4,Trees,0.0,0.0,0.0,0.0
+A,Bitumen,30,rf_confidence,5,Painted metal sheets,0.0,0.0,0.0,0.0
+A,Bitumen,30,rf_confidence,6,Bare soil,0.0,0.0,0.0,0.0
+A,Bitumen,30,rf_confidence,8,Self-blocking bricks,0.0,0.0,0.0,0.0
+A,Bitumen,30,rf_confidence,9,Shadows,0.0,0.0,0.0,0.0
+A,Bitumen,30,rx_mahalanobis,1,Asphalt,191.66666666666666,8.08290376865476,0.5030621172353456,0.02121497052140357
+A,Bitumen,30,rx_mahalanobis,2,Meadows,0.0,0.0,0.0,0.0
+A,Bitumen,30,rx_mahalanobis,3,Gravel,188.66666666666666,8.386497083606086,0.49518810148731407,0.022011803369044843
+A,Bitumen,30,rx_mahalanobis,4,Trees,0.0,0.0,0.0,0.0
+A,Bitumen,30,rx_mahalanobis,5,Painted metal sheets,0.0,0.0,0.0,0.0
+A,Bitumen,30,rx_mahalanobis,6,Bare soil,0.0,0.0,0.0,0.0
+A,Bitumen,30,rx_mahalanobis,8,Self-blocking bricks,0.0,0.0,0.0,0.0
+A,Bitumen,30,rx_mahalanobis,9,Shadows,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,centroid_distance,1,Asphalt,2.0,0.0,0.0032258064516129032,0.0
+B,Painted metal sheets,30,centroid_distance,2,Meadows,0.6666666666666666,0.5773502691896258,0.001075268817204301,0.0009312101115961706
+B,Painted metal sheets,30,centroid_distance,3,Gravel,0.6666666666666666,1.1547005383792517,0.001075268817204301,0.0018624202231923412
+B,Painted metal sheets,30,centroid_distance,4,Trees,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,centroid_distance,6,Bare soil,1.3333333333333333,1.5275252316519468,0.002150537634408602,0.002463750373632172
+B,Painted metal sheets,30,centroid_distance,7,Bitumen,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,centroid_distance,8,Self-blocking bricks,3.3333333333333335,2.886751345948129,0.005376344086021505,0.004656050557980853
+B,Painted metal sheets,30,centroid_distance,9,Shadows,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,combined,1,Asphalt,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,combined,2,Meadows,0.6666666666666666,0.5773502691896258,0.001075268817204301,0.0009312101115961706
+B,Painted metal sheets,30,combined,3,Gravel,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,combined,4,Trees,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,combined,6,Bare soil,0.3333333333333333,0.5773502691896258,0.0005376344086021505,0.0009312101115961706
+B,Painted metal sheets,30,combined,7,Bitumen,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,combined,8,Self-blocking bricks,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,combined,9,Shadows,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,pca_reconstruction,1,Asphalt,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,pca_reconstruction,2,Meadows,0.6666666666666666,0.5773502691896258,0.001075268817204301,0.0009312101115961706
+B,Painted metal sheets,30,pca_reconstruction,3,Gravel,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,pca_reconstruction,4,Trees,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,pca_reconstruction,6,Bare soil,0.3333333333333333,0.5773502691896258,0.0005376344086021505,0.0009312101115961706
+B,Painted metal sheets,30,pca_reconstruction,7,Bitumen,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,pca_reconstruction,8,Self-blocking bricks,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,pca_reconstruction,9,Shadows,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,rf_confidence,1,Asphalt,12.666666666666666,13.279056191361393,0.020430107526881718,0.02141783256671192
+B,Painted metal sheets,30,rf_confidence,2,Meadows,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,rf_confidence,3,Gravel,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,rf_confidence,4,Trees,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,rf_confidence,6,Bare soil,356.3333333333333,62.08327740489651,0.5747311827956989,0.10013431839499436
+B,Painted metal sheets,30,rf_confidence,7,Bitumen,2.0,2.6457513110645907,0.0032258064516129032,0.004267340824297727
+B,Painted metal sheets,30,rf_confidence,8,Self-blocking bricks,125.66666666666667,142.69664794007366,0.20268817204301073,0.23015588377431237
+B,Painted metal sheets,30,rf_confidence,9,Shadows,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,rx_mahalanobis,1,Asphalt,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,rx_mahalanobis,2,Meadows,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,rx_mahalanobis,3,Gravel,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,rx_mahalanobis,4,Trees,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,rx_mahalanobis,6,Bare soil,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,rx_mahalanobis,7,Bitumen,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,rx_mahalanobis,8,Self-blocking bricks,0.0,0.0,0.0,0.0
+B,Painted metal sheets,30,rx_mahalanobis,9,Shadows,0.0,0.0,0.0,0.0
+C,Asphalt,30,centroid_distance,2,Meadows,2.3333333333333335,4.041451884327381,0.002957329953527672,0.005122245734255235
+C,Asphalt,30,centroid_distance,3,Gravel,270.0,231.06492594074072,0.3422053231939164,0.29285795429751676
+C,Asphalt,30,centroid_distance,4,Trees,0.0,0.0,0.0,0.0
+C,Asphalt,30,centroid_distance,5,Painted metal sheets,0.0,0.0,0.0,0.0
+C,Asphalt,30,centroid_distance,6,Bare soil,1.6666666666666667,2.886751345948129,0.0021123785382340513,0.003658746953039454
+C,Asphalt,30,centroid_distance,7,Bitumen,489.6666666666667,218.8363163036093,0.6206168145331644,0.2773590827675656
+C,Asphalt,30,centroid_distance,8,Self-blocking bricks,14.0,8.717797887081348,0.017743979721166033,0.01104917349439968
+C,Asphalt,30,centroid_distance,9,Shadows,11.333333333333334,10.503967504392486,0.014364174059991552,0.01331301331355195
+C,Asphalt,30,combined,2,Meadows,2.3333333333333335,4.041451884327381,0.002957329953527672,0.005122245734255235
+C,Asphalt,30,combined,3,Gravel,270.0,231.06492594074072,0.3422053231939164,0.29285795429751676
+C,Asphalt,30,combined,4,Trees,0.0,0.0,0.0,0.0
+C,Asphalt,30,combined,5,Painted metal sheets,0.0,0.0,0.0,0.0
+C,Asphalt,30,combined,6,Bare soil,1.6666666666666667,2.886751345948129,0.0021123785382340513,0.003658746953039454
+C,Asphalt,30,combined,7,Bitumen,488.6666666666667,218.8363163036093,0.6193493874102239,0.2773590827675656
+C,Asphalt,30,combined,8,Self-blocking bricks,14.0,8.717797887081348,0.017743979721166033,0.01104917349439968
+C,Asphalt,30,combined,9,Shadows,11.333333333333334,10.503967504392486,0.014364174059991552,0.01331301331355195
+C,Asphalt,30,pca_reconstruction,2,Meadows,2.3333333333333335,4.041451884327381,0.002957329953527672,0.005122245734255235
+C,Asphalt,30,pca_reconstruction,3,Gravel,269.3333333333333,230.7386689164461,0.3413603717786227,0.29244444729587593
+C,Asphalt,30,pca_reconstruction,4,Trees,0.0,0.0,0.0,0.0
+C,Asphalt,30,pca_reconstruction,5,Painted metal sheets,0.0,0.0,0.0,0.0
+C,Asphalt,30,pca_reconstruction,6,Bare soil,1.6666666666666667,2.886751345948129,0.0021123785382340513,0.003658746953039454
+C,Asphalt,30,pca_reconstruction,7,Bitumen,483.6666666666667,217.104429557145,0.6130122517955218,0.2751640425312358
+C,Asphalt,30,pca_reconstruction,8,Self-blocking bricks,13.333333333333334,8.504900548115383,0.01689902830587241,0.010779341632592372
+C,Asphalt,30,pca_reconstruction,9,Shadows,11.333333333333334,10.503967504392486,0.014364174059991552,0.01331301331355195
+C,Asphalt,30,rf_confidence,2,Meadows,0.0,0.0,0.0,0.0
+C,Asphalt,30,rf_confidence,3,Gravel,250.33333333333334,222.5788249886618,0.3172792564427545,0.2821024397828413
+C,Asphalt,30,rf_confidence,4,Trees,0.0,0.0,0.0,0.0
+C,Asphalt,30,rf_confidence,5,Painted metal sheets,0.0,0.0,0.0,0.0
+C,Asphalt,30,rf_confidence,6,Bare soil,0.0,0.0,0.0,0.0
+C,Asphalt,30,rf_confidence,7,Bitumen,430.0,185.8251866674698,0.5449936628643853,0.2355198817078198
+C,Asphalt,30,rf_confidence,8,Self-blocking bricks,11.333333333333334,7.767453465154029,0.014364174059991552,0.009844681197913851
+C,Asphalt,30,rf_confidence,9,Shadows,3.3333333333333335,3.055050463303893,0.004224757076468103,0.0038720538191430844
+C,Asphalt,30,rx_mahalanobis,2,Meadows,1.6666666666666667,2.8867513459481287,0.0021123785382340513,0.003658746953039454
+C,Asphalt,30,rx_mahalanobis,3,Gravel,269.3333333333333,231.5649656863778,0.3413603717786227,0.2934917182336854
+C,Asphalt,30,rx_mahalanobis,4,Trees,0.0,0.0,0.0,0.0
+C,Asphalt,30,rx_mahalanobis,5,Painted metal sheets,0.0,0.0,0.0,0.0
+C,Asphalt,30,rx_mahalanobis,6,Bare soil,1.0,1.7320508075688772,0.0012674271229404308,0.0021952481718236724
+C,Asphalt,30,rx_mahalanobis,7,Bitumen,482.6666666666667,217.96406431642197,0.6117448246725813,0.27625356694096576
+C,Asphalt,30,rx_mahalanobis,8,Self-blocking bricks,13.666666666666666,9.073771725877465,0.017321504013519222,0.011500344392747107
+C,Asphalt,30,rx_mahalanobis,9,Shadows,11.333333333333334,10.503967504392486,0.014364174059991552,0.01331301331355195
+D,Meadows,30,centroid_distance,1,Asphalt,0.0,0.0,0.0,0.0
+D,Meadows,30,centroid_distance,3,Gravel,0.0,0.0,0.0,0.0
+D,Meadows,30,centroid_distance,4,Trees,565.6666666666666,36.07399802258317,0.28714043993231814,0.018311674123138656
+D,Meadows,30,centroid_distance,5,Painted metal sheets,0.0,0.0,0.0,0.0
+D,Meadows,30,centroid_distance,6,Bare soil,1398.6666666666667,35.303446479534195,0.7099830795262267,0.017920531207885365
+D,Meadows,30,centroid_distance,7,Bitumen,0.0,0.0,0.0,0.0
+D,Meadows,30,centroid_distance,8,Self-blocking bricks,3.3333333333333335,0.5773502691896258,0.001692047377326565,0.0002930712026343279
+D,Meadows,30,centroid_distance,9,Shadows,0.0,0.0,0.0,0.0
+D,Meadows,30,combined,1,Asphalt,0.0,0.0,0.0,0.0
+D,Meadows,30,combined,3,Gravel,0.0,0.0,0.0,0.0
+D,Meadows,30,combined,4,Trees,335.3333333333333,14.011899704655809,0.17021996615905244,0.007112639443987723
+D,Meadows,30,combined,5,Painted metal sheets,0.0,0.0,0.0,0.0
+D,Meadows,30,combined,6,Bare soil,1235.6666666666667,40.414518843273825,0.6272419627749577,0.02051498418440296
+D,Meadows,30,combined,7,Bitumen,0.0,0.0,0.0,0.0
+D,Meadows,30,combined,8,Self-blocking bricks,3.3333333333333335,0.5773502691896258,0.001692047377326565,0.0002930712026343279
+D,Meadows,30,combined,9,Shadows,0.0,0.0,0.0,0.0
+D,Meadows,30,pca_reconstruction,1,Asphalt,0.0,0.0,0.0,0.0
+D,Meadows,30,pca_reconstruction,3,Gravel,0.0,0.0,0.0,0.0
+D,Meadows,30,pca_reconstruction,4,Trees,319.6666666666667,47.22640504350646,0.16226734348561758,0.023972794438328168
+D,Meadows,30,pca_reconstruction,5,Painted metal sheets,0.0,0.0,0.0,0.0
+D,Meadows,30,pca_reconstruction,6,Bare soil,1168.6666666666667,29.905406423142516,0.5932318104906937,0.015180409351848966
+D,Meadows,30,pca_reconstruction,7,Bitumen,0.0,0.0,0.0,0.0
+D,Meadows,30,pca_reconstruction,8,Self-blocking bricks,3.3333333333333335,0.5773502691896258,0.001692047377326565,0.0002930712026343279
+D,Meadows,30,pca_reconstruction,9,Shadows,0.0,0.0,0.0,0.0
+D,Meadows,30,rf_confidence,1,Asphalt,0.0,0.0,0.0,0.0
+D,Meadows,30,rf_confidence,3,Gravel,0.0,0.0,0.0,0.0
+D,Meadows,30,rf_confidence,4,Trees,562.6666666666666,31.8799832705937,0.2856175972927242,0.016182732624666837
+D,Meadows,30,rf_confidence,5,Painted metal sheets,0.0,0.0,0.0,0.0
+D,Meadows,30,rf_confidence,6,Bare soil,1382.0,30.610455730027933,0.7015228426395939,0.015538302401029349
+D,Meadows,30,rf_confidence,7,Bitumen,0.0,0.0,0.0,0.0
+D,Meadows,30,rf_confidence,8,Self-blocking bricks,1.6666666666666667,0.5773502691896257,0.0008460236886632827,0.00029307120263432783
+D,Meadows,30,rf_confidence,9,Shadows,0.0,0.0,0.0,0.0
+D,Meadows,30,rx_mahalanobis,1,Asphalt,0.0,0.0,0.0,0.0
+D,Meadows,30,rx_mahalanobis,3,Gravel,0.0,0.0,0.0,0.0
+D,Meadows,30,rx_mahalanobis,4,Trees,442.0,14.52583904633395,0.22436548223350253,0.007373522358545154
+D,Meadows,30,rx_mahalanobis,5,Painted metal sheets,0.0,0.0,0.0,0.0
+D,Meadows,30,rx_mahalanobis,6,Bare soil,1363.3333333333333,25.89079630550848,0.6920473773265652,0.013142536195689586
+D,Meadows,30,rx_mahalanobis,7,Bitumen,0.0,0.0,0.0,0.0
+D,Meadows,30,rx_mahalanobis,8,Self-blocking bricks,3.3333333333333335,0.5773502691896258,0.001692047377326565,0.0002930712026343279
+D,Meadows,30,rx_mahalanobis,9,Shadows,0.0,0.0,0.0,0.0
+E,Gravel,30,centroid_distance,1,Asphalt,87.33333333333333,50.362022728771855,0.26305220883534136,0.15169283954449353
+E,Gravel,30,centroid_distance,2,Meadows,0.0,0.0,0.0,0.0
+E,Gravel,30,centroid_distance,4,Trees,0.0,0.0,0.0,0.0
+E,Gravel,30,centroid_distance,5,Painted metal sheets,0.0,0.0,0.0,0.0
+E,Gravel,30,centroid_distance,6,Bare soil,0.0,0.0,0.0,0.0
+E,Gravel,30,centroid_distance,7,Bitumen,41.0,31.096623610932426,0.12349397590361444,0.09366452894859165
+E,Gravel,30,centroid_distance,8,Self-blocking bricks,203.66666666666666,26.31222782915452,0.6134538152610441,0.07925369828058593
+E,Gravel,30,centroid_distance,9,Shadows,0.0,0.0,0.0,0.0
+E,Gravel,30,combined,1,Asphalt,86.0,51.29327441292864,0.25903614457831325,0.154497814496773
+E,Gravel,30,combined,2,Meadows,0.0,0.0,0.0,0.0
+E,Gravel,30,combined,4,Trees,0.0,0.0,0.0,0.0
+E,Gravel,30,combined,5,Painted metal sheets,0.0,0.0,0.0,0.0
+E,Gravel,30,combined,6,Bare soil,0.0,0.0,0.0,0.0
+E,Gravel,30,combined,7,Bitumen,41.0,31.096623610932426,0.12349397590361444,0.09366452894859165
+E,Gravel,30,combined,8,Self-blocking bricks,201.66666666666666,26.350205565295568,0.607429718875502,0.07936808905209508
+E,Gravel,30,combined,9,Shadows,0.0,0.0,0.0,0.0
+E,Gravel,30,pca_reconstruction,1,Asphalt,79.66666666666667,47.92007234273894,0.23995983935742973,0.14433756729740646
+E,Gravel,30,pca_reconstruction,2,Meadows,0.0,0.0,0.0,0.0
+E,Gravel,30,pca_reconstruction,4,Trees,0.0,0.0,0.0,0.0
+E,Gravel,30,pca_reconstruction,5,Painted metal sheets,0.0,0.0,0.0,0.0
+E,Gravel,30,pca_reconstruction,6,Bare soil,0.0,0.0,0.0,0.0
+E,Gravel,30,pca_reconstruction,7,Bitumen,40.666666666666664,30.6648550189518,0.12248995983935744,0.09236402114142109
+E,Gravel,30,pca_reconstruction,8,Self-blocking bricks,196.33333333333334,28.711205710198467,0.5913654618473895,0.08647953527168213
+E,Gravel,30,pca_reconstruction,9,Shadows,0.0,0.0,0.0,0.0
+E,Gravel,30,rf_confidence,1,Asphalt,71.33333333333333,57.735026918962575,0.21485943775100402,0.17390068349085114
+E,Gravel,30,rf_confidence,2,Meadows,0.0,0.0,0.0,0.0
+E,Gravel,30,rf_confidence,4,Trees,0.0,0.0,0.0,0.0
+E,Gravel,30,rf_confidence,5,Painted metal sheets,0.0,0.0,0.0,0.0
+E,Gravel,30,rf_confidence,6,Bare soil,0.0,0.0,0.0,0.0
+E,Gravel,30,rf_confidence,7,Bitumen,37.0,28.21347195933177,0.11144578313253012,0.08498033722690292
+E,Gravel,30,rf_confidence,8,Self-blocking bricks,183.33333333333334,20.647840887931434,0.5522088353413654,0.06219229183111879
+E,Gravel,30,rf_confidence,9,Shadows,0.0,0.0,0.0,0.0
+E,Gravel,30,rx_mahalanobis,1,Asphalt,86.33333333333333,51.05226080530942,0.26004016064257024,0.15377186989551034
+E,Gravel,30,rx_mahalanobis,2,Meadows,0.0,0.0,0.0,0.0
+E,Gravel,30,rx_mahalanobis,4,Trees,0.0,0.0,0.0,0.0
+E,Gravel,30,rx_mahalanobis,5,Painted metal sheets,0.0,0.0,0.0,0.0
+E,Gravel,30,rx_mahalanobis,6,Bare soil,0.0,0.0,0.0,0.0
+E,Gravel,30,rx_mahalanobis,7,Bitumen,41.0,31.096623610932426,0.12349397590361444,0.09366452894859165
+E,Gravel,30,rx_mahalanobis,8,Self-blocking bricks,199.33333333333334,24.785748593361735,0.6004016064257028,0.07465586925711368
+E,Gravel,30,rx_mahalanobis,9,Shadows,0.0,0.0,0.0,0.0
