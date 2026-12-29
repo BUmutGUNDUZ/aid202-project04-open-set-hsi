@@ -1,4 +1,6 @@
-# Preliminary real-data findings
+# Preliminary real-data findings (archived two-class progress note)
+
+> **Note:** This file preserves the initial two-class progress-report summary (`spatial_b30_buf3_seed81`, 90 primary runs). For the complete five-class evaluation (225 runs), post-hoc threshold sensitivity, and class-level failure analysis used in the final report and presentation, see [final_evidence/README.md](final_evidence/README.md) and [final_additional_analysis.md](final_additional_analysis.md).
 
 Source commit: `aa1597de8815838aa03371321eefafc13d6de0e7`. Split: `spatial_b30_buf3_seed81`.
 

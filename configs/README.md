@@ -1,22 +1,20 @@
 # Shared experiment protocol
 
-These are the current settings agreed for the first Pavia University
-experiments. Shared indices are saved in configs/splits.json. The real-data runner audits
-them before fitting; see ANOMALY_RUNS.md. Settings are separate from result claims.
+These are the shared settings used across all Pavia University open-set
+experiments. Shared spatial indices are saved in `configs/splits.json` (`spatial_b30_buf3_seed81`).
+The real-data runners audit them before fitting; see `ANOMALY_RUNS.md`.
 
 ## Scenarios
 
-| Scenario | Withheld unknown class | Known classes |
-| --- | --- | --- |
-| A | Bitumen (7) | All other labeled classes |
-| B | Painted metal sheets (5) | All other labeled classes |
+| Scenario | Stage | Withheld unknown class | Known classes |
+| --- | --- | --- | --- |
+| A | Primary | Bitumen (7) | All other 8 labeled classes |
+| B | Primary | Painted metal sheets (5) | All other 8 labeled classes |
+| C | Extension | Asphalt (1) | All other 8 labeled classes |
+| D | Extension | Meadows (2) | All other 8 labeled classes |
+| E | Extension | Gravel (3) | All other 8 labeled classes |
 
-Each scenario withholds one class, leaving eight known classes. The pair
-contrasts a surface with a close known spectral counterpart (Bitumen versus
-Asphalt) with a more distinct material category. This motivates testing
-different similarity conditions; it does not guarantee an easy/hard ordering.
-Label 0 is unlabeled and never becomes the unknown class. Withheld-class
-pixels must not enter training or validation in their respective scenario.
+Each scenario withholds one class, leaving eight known classes (5 scenarios × 3 budgets × 3 seeds = 45 conditions, 225 method runs). The primary pair (A, B) contrasts a surface with a close known spectral counterpart (Bitumen vs. Asphalt) with a spectrally distinct material (Painted metal sheets). The three extension scenarios (C, D, E) were selected by a blind lowest-unused-class-ID rule without inspecting detector performance. Label 0 is unlabeled and never becomes the unknown class; withheld-class pixels never enter training or validation in their respective scenario.
 
 ## Spatial partition and sampling
 
@@ -73,6 +71,4 @@ Test false rejection is measured separately from the validation target.
 Summarize variability across matching experiment seeds; keep scenarios and
 budgets separate. Record settings, sample counts, split ID, and code version.
 
-Once the shared split is available, run one scenario, one training budget,
-and seed 0 through the complete pipeline before the full experiment grid.
-No model-performance claim is made until those real-data runs are completed.
+All 90 primary runs, 135 extended runs (225 total), and budget-30 post-hoc threshold-sensitivity and failure analyses are completed and archived under `results/spatial_b30_buf3_seed81/`.

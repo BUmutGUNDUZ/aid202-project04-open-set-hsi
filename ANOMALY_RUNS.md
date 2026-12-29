@@ -37,3 +37,15 @@ python -m src.class_extension --output-dir data/processed/class-extension
 Use a new or empty output directory. The extension evaluates Asphalt, Meadows, and Gravel alongside the two frozen scenarios. It uses the original spatial partition, nested training budgets, three training seeds, and 800 known validation labels per run. It checks the known-only split, the empirical rejection cap, and AUROC computed directly from score ranks. It also compares all 90 original method rows with the frozen Windows reference.
 
 The [archived extension evidence](results/spatial_b30_buf3_seed81/class_extension/) includes 225 per-seed method rows, their summaries, the split audit, the budget-30 score distributions, the raw spectral proximity summary, and the score-distribution figure. The runner reproduces those files in the separate output directory.
+
+## Reproduce threshold sensitivity and extended failure analysis
+
+Run the full automated test suite (83 passing tests, including 17 scientific-validity, threshold-sensitivity, and failure-analysis tests) and the budget-30 post-hoc diagnostics into fresh output directories:
+
+```powershell
+python -m pytest tests/ -q
+python -m src.threshold_sensitivity --output-dir data/processed/threshold-sensitivity-reproduction
+python -m src.extended_failure_analysis --output-dir data/processed/extended-failure-reproduction
+```
+
+These commands reproduce the archived post-hoc evidence under `results/spatial_b30_buf3_seed81/threshold_sensitivity/` (375 evaluations across 1%, 2.5%, 5%, 10%, and 20% validation FRR targets) and `results/spatial_b30_buf3_seed81/extended_failure_analysis/` (600 pairwise AUROC records, 120 RF assignment records, and 600 missed-unknown assignment records) without overwriting existing files. See [reports/final_additional_analysis.md](reports/final_additional_analysis.md) for full findings and cross-platform notes.

@@ -1,6 +1,6 @@
 # Working together
 
-The owner invites the second teammate as a collaborator. The invitation must be accepted before private-repository access works. Never share account passwords or tokens.
+Collaborators work on task-specific branches and merge reviewed changes into `main` via pull requests. Never commit or share account passwords, API keys, or tokens.
 
 ## Start a task
 

@@ -1,12 +1,16 @@
 # Project 04: Detecting Unknown Land-Cover Classes under Limited Supervision
 
-AID202, Fall 2026. Team: Baki Umut Gündüz and Sude Gündüz.
+AID202 Foundations of Machine Learning, Fall 2026 · Hacettepe University, Ankara, Turkey. Team: Baki Umut Gündüz and Sude Gündüz.
 
 ## Final experiments and reproduction
 
-The final evaluation covers five individually withheld classes in the Pavia University scene. It compares five rejection scores across 45 conditions, yielding 225 method results.
+The final evaluation covers five individually withheld classes in the Pavia University hyperspectral scene (`spatial_b30_buf3_seed81`, 42,776 labeled pixels total and 6,014 spatially buffered test pixels). It compares five rejection scores across three training-label budgets (10, 30, 100 per known class) and three seeds (0, 1, 2), yielding 45 conditions and 225 method runs, backed by 83 passing automated tests.
 
-The [original results](results/spatial_b30_buf3_seed81/anomaly/summary.csv) cover Bitumen and Painted metal sheets. The [expanded results](results/spatial_b30_buf3_seed81/class_extension/extension_summary.csv) also cover Asphalt, Meadows, and Gravel. The [score-distribution figure](results/spatial_b30_buf3_seed81/class_extension/extension_score_distributions.pdf) shows how PCA and Random Forest scores relate to the calibrated thresholds. See the [reproduction instructions](ANOMALY_RUNS.md) and the [class-level evidence guide](reports/final_evidence/README.md).
+- **Primary two-class reference (90 runs):** [summary.csv](results/spatial_b30_buf3_seed81/anomaly/summary.csv) covers Bitumen (Scenario A) and Painted metal sheets (Scenario B).
+- **Expanded five-class evaluation (225 runs):** [extension_summary.csv](results/spatial_b30_buf3_seed81/class_extension/extension_summary.csv) adds Asphalt (C), Meadows (D), and Gravel (E), paired with the [score-distribution figure](results/spatial_b30_buf3_seed81/class_extension/extension_score_distributions.pdf).
+- **Post-hoc threshold sensitivity and failure analysis (budget 30):** [final_additional_analysis.md](reports/final_additional_analysis.md), [threshold_sensitivity/](results/spatial_b30_buf3_seed81/threshold_sensitivity/) (375 evaluations across 1%–20% validation FRR targets), and [extended_failure_analysis/](results/spatial_b30_buf3_seed81/extended_failure_analysis/) (600 pairwise AUROC and 120 RF assignment records).
+
+See the [reproduction instructions](ANOMALY_RUNS.md) and the [class-level evidence guide](reports/final_evidence/README.md).
 
 ## Goal and evaluated methods
 
@@ -31,7 +35,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-On macOS or Linux, create the virtual environment with `python3.9 -m venv .venv` and invoke `.venv/bin/python`. The frozen measurements were generated on Windows AMD64. The evidence guide describes the observed macOS ARM64 differences.
+On macOS or Linux, create the virtual environment with `python3.9 -m venv .venv` and invoke `.venv/bin/python`. The frozen primary reference was generated on Windows AMD64. In the budget-30, 5%-target cross-platform check on macOS ARM64, non-RF detectors match archived AUROC, unknown precision, unknown recall, and known FRR within `<= 1.11e-16` (with minor threshold differences `<= 4.76e-13` and known macro-F1 differences `<= 0.000892` from shared RF predictions), while RF confidence differs by up to `0.01104` AUROC and `4.84` recall percentage points. See [reports/final_additional_analysis.md](reports/final_additional_analysis.md) and [reports/final_evidence/README.md](reports/final_evidence/README.md) for details.
 
 If the repository already exists on your laptop, run the setup commands inside that existing folder instead of cloning again. Calling the environment's Python directly avoids requiring PowerShell activation-policy changes.
 
@@ -95,29 +99,29 @@ The example uses synthetic 103-feature data with the shared 100-tree RF, 95% PCA
 
 | Folder | Purpose |
 | --- | --- |
-| `src/` | Implementation |
+| `src/` | Core models, evaluation, and experiment runners |
+| `scripts/` | Helper scripts for split inspection and utilities |
 | `examples/` | Synthetic usage examples |
-| `tests/` | Automated evaluation checks |
-| `configs/` | Shared settings and split definitions |
+| `tests/` | 83 automated unit and scientific-validity tests |
+| `configs/` | Shared experiment protocol and saved split indices |
 | `data/raw/` | The two versioned original Pavia University files |
-| `data/processed/` | Local derived data, ignored by Git |
-| `results/` | Compact result tables and run metadata |
-| `figures/` | Report figures |
+| `data/processed/` | Local derived outputs, ignored by Git |
+| `results/` | Archived result tables, manifests, and post-hoc diagnostics |
+| `figures/` | Report and presentation figures |
+| `reports/` | Evidence guides, validation notes, and archived draft material |
 
 ## Data source
 
-[Pavia University files](https://huggingface.co/datasets/danaroth/pavia/tree/main)
+[Pavia University files](https://huggingface.co/datasets/danaroth/pavia/tree/main) (original acquisition documentation: [UPV/EHU Hyperspectral Remote Sensing Scenes](https://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes)).
 
 Use `PaviaU.mat` and `PaviaU_gt.mat`. `Pavia.mat` is a different scene.
 
 ## Additional scientific validation
 
-The final evaluation also includes post-hoc threshold sensitivity
-and class-level failure analyses.
+The final evaluation includes post-hoc threshold sensitivity (1%, 2.5%, 5%, 10%, and 20% known-validation FRR targets at budget 30) and class-level failure analyses (pre-rejection RF assignments, pairwise AUROCs, and missed-unknown breakdowns):
 
 - [Scientific validation and findings](reports/final_additional_analysis.md)
 - [Threshold sensitivity results](results/spatial_b30_buf3_seed81/threshold_sensitivity/)
 - [Extended failure analysis](results/spatial_b30_buf3_seed81/extended_failure_analysis/)
 
-These analyses preserve the original 5% validation false rejection
-target and do not tune models using unknown test classes.
+These post-hoc analyses preserve the 5% known-validation false-rejection target as the primary operating point and never tune models or score directions using unknown test classes.

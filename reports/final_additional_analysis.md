@@ -113,15 +113,17 @@ but these descriptive analyses do not establish causality.
 
 The additional experiments were executed on macOS ARM64.
 
-At the primary 5% operating point, unknown detection metrics
-for centroid, PCA, RX, and combined scores agree with the
-archived reference within floating-point tolerance.
+At the budget-30, 5% primary operating point, non-RF detectors
+(centroid distance, PCA reconstruction, RX Mahalanobis, and combined
+score) match the archived Windows reference within floating-point
+tolerance (`<= 1.11e-16`) for AUROC, unknown precision, unknown recall,
+and known false rejection rate, with minor differences in thresholds
+(`<= 4.76e-13`) and known macro-F1 (`<= 0.000892`, inherited from shared
+RF classifier predictions).
 
-The maximum RF AUROC difference is approximately 0.011037,
-and the maximum unknown recall difference is 0.048387.
-
-Small known macro-F1 differences also occur because the
-rejection methods share RF classifier predictions.
+For RF confidence, the maximum AUROC difference is approximately
+0.011037 (0.01104), and the maximum unknown recall difference is
+0.048387 (4.84 percentage points).
 
 The exact cause of the RF discrepancy remains unverified.
 The archived reference results have not been overwritten.

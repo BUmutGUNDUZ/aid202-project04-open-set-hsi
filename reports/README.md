@@ -1,18 +1,22 @@
-# Progress-report working material
+# Reports, evidence guides, and archived working material
 
-For final results, debugging evidence and figures, see the [final evidence guide](final_evidence/README.md).
+This folder contains the final evidence guides for the submitted report and presentation alongside archived progress-report working material:
 
-This folder contains the methods, related-work and discussion contribution.
-It is not a finished group submission. The team's data/setup sections,
-overall narrative, formatting and review must be assembled in the instructor's
-LaTeX template before submission.
+## Final validation and evidence guides
 
-- `preliminary_findings.md`: actual results and their limitations.
-- `umut_sections.tex`: editable related-work/methods/discussion sections.
-- `generated_results_table.tex`: representative budget-30 result table.
-- `references.bib`: bibliographic records supporting these sections.
+- `final_evidence/README.md`: verified primary two-class reference numbers, class-level diagnostics, and spectral-angle evidence.
+- `final_additional_analysis.md`: post-hoc threshold sensitivity (1%–20% validation FRR targets), extended failure analysis (RF assignments and pairwise AUROCs), cross-platform reproducibility notes, and the 83-test verification summary.
+
+## Archived progress-report working material
+
+The files below document the earlier two-class progress-report contribution and table-generation script, preserved for provenance:
+
+- `preliminary_findings.md`: archived two-class progress-report summary (see the final guides above for the complete five-class and post-hoc results).
+- `umut_sections.tex`: archived related-work/methods/discussion draft sections.
+- `generated_results_table.tex`: generated budget-30 primary result table.
+- `references.bib`: bibliographic records supporting the report.
 - `related_work.md`: source links and distinctions from prior work.
-- `build_tables.py`: rebuilds the table/findings from result summaries.
+- `build_tables.py`: rebuilds the primary table/findings from result summaries.
 
 Run `python reports/build_tables.py` from the project root using the shared
 environment. Insert `umut_sections.tex` into the group template and merge

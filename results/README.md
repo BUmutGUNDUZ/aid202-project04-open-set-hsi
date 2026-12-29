@@ -26,17 +26,13 @@ Quote `withheld_classes` if it contains commas. Keep this column as a consistent
 Store the full run settings and code commit identifier alongside results. Summarize mean and standard deviation over matching seeds, keeping different scenarios and spatial partitions separate.
 
 
-## Frozen reference and historical runs
+## Frozen reference, extension, and post-hoc runs
 
-`spatial_b30_buf3_seed81/` contains the teammate's saved full experiment grid.
-`spatial_b30_buf3_seed81/anomaly/` contains the frozen final reference from
-the audited scoring pipeline, plus summaries, per-class diagnostics and provenance.
-`shared_grid_comparison.json` records metric differences across all 90 rows;
-original teammate results are preserved unchanged.
+- `spatial_b30_buf3_seed81/`: saved per-run CSVs for the primary two-class experiment grid (90 rows).
+- `spatial_b30_buf3_seed81/anomaly/`: frozen primary reference from the audited scoring pipeline (Bitumen and Painted metal sheets), including `summary.csv`, per-class diagnostics, `run_manifest.json`, and `shared_grid_comparison.json`.
+- `spatial_b30_buf3_seed81/class_extension/`: expanded five-class evaluation (225 rows adding Asphalt, Meadows, and Gravel), including `extension_summary.csv`, budget-30 score distributions, raw spectral proximity summary, and `extension_score_distributions.pdf`.
+- `spatial_b30_buf3_seed81/threshold_sensitivity/`: budget-30 post-hoc threshold sweep across 1%, 2.5%, 5%, 10%, and 20% known-validation FRR targets (375 evaluation rows, 125 aggregated rows, and `reference_comparison.csv`).
+- `spatial_b30_buf3_seed81/extended_failure_analysis/`: budget-30 class-level failure diagnostics (600 pairwise AUROC records, 120 pre-rejection RF assignment records, and 600 missed-unknown assignment records).
+- `spatial_b30_buf3_seed81/reference_run_10d5084/`: historical earlier local run that used a temporary centroid adapter; preserved for provenance only (use `anomaly/`, `class_extension/`, `threshold_sensitivity/`, and `extended_failure_analysis/` for final report and presentation numbers).
 
-`spatial_b30_buf3_seed81/reference_run_10d5084/` preserves the earlier local
-run that used a temporary centroid adapter. Its method IDs are historical;
-use the current `anomaly/` outputs for report tables and figures.
-
-Fresh reproductions go to an ignored run directory. See [verification and
-reproduction](../ANOMALY_RUNS.md) for the commands and output layout.
+Fresh reproductions go to an ignored run directory under `data/processed/`. See [verification and reproduction](../ANOMALY_RUNS.md) for the commands and output layout.
